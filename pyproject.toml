@@ -1,0 +1,13 @@
+[project]
+name = "subtitle-pipeline"
+version = "0.1.0"
+description = "Batch subtitle pipeline: Finished Cuts to fourteen SRT tracks each"
+requires-python = ">=3.12"
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

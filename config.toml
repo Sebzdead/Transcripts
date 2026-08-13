@@ -1,0 +1,68 @@
+# Runtime knobs. The language matrix is NOT here -- it lives in pipeline/config.py
+# because I9 asserts against it and because the register notes participate in
+# every translation cache key.
+
+[paths]
+db          = "archive.db"
+finished    = "../Finished"          # the ONLY legitimate ingest source
+recordings  = "Recordings"           # leadoff documents, and the pilot WAV
+work        = "work"                 # extracted FLAC
+raw         = "raw"                  # raw/asr/<slug>.json, write-once
+out         = "out"                  # out/<slug>/<yt_lang>.srt
+
+[asr]
+# Settled at M2 by measurement on the pilot. Melia 1 labels language PER WORD,
+# which is what makes the Spanish removable: the pilot's Spanish is a 17-minute
+# consecutively-interpreted contribution, alternating Spanish sentence / English
+# rendering, so the language tag is the only thing that can separate them.
+#
+# Rejected alternatives, and why:
+#   language="es", domain="bilingual-en"  -- tagged ALL words `es` regardless of
+#       content (the tag is the pack name, not a detection), AND degraded
+#       English: dropped words, lost proper-noun capitals, changed meaning.
+#   language="en"  -- Spanish arrives interleaved with correct English at
+#       sentence granularity, and confidence does NOT separate it (0.970 in the
+#       Spanish block vs 0.990 elsewhere). Unclean-able without reading it all.
+#   language="auto"  -- picks ONE language for the whole file; rejects the job
+#       when two languages appear in similar proportions.
+#
+# The cost: melia-1 rejects additional_vocab and punctuation_overrides (HTTP
+# 400). Measured on the pilot, the glossary was worth 5 extra proper-noun hits
+# in 19,859 words (108 vs 103), so this is a cheap trade. The glossary still
+# does its real work downstream, in the S5 prompt and the S6 check -- only
+# `sounds_like` is lost.
+model           = "melia-1"
+language        = "multi"
+diarization     = "speaker"
+
+# Unused by melia-1; kept for the language="en" fallback path.
+domain          = ""
+operating_point = "enhanced"
+
+[segment]
+max_span_s         = 20.0    # split at longest internal pause beyond this
+min_span_s         = 0.3     # merge forward below this
+low_conf_threshold = 0.55    # flags a sentence for your attention
+
+[translate]
+model              = "deepseek-v4-flash"
+batch_size         = 15
+context_sentences  = 5       # raised from the spec's 2; cost is not a constraint
+max_in_flight      = 64      # DeepSeek allows 2500 concurrent; stay polite
+
+# Measured on the pilot, not assumed. With reasoning on, one talk into one
+# language cost 2.09M output tokens (~1,335 per sentence, against ~26 tokens of
+# actual translation) and four batches spent the entire 32k budget thinking and
+# returned nothing at all.
+#
+# Disabled is 16x faster, 20x cheaper, and slightly MORE faithful: both
+# reasoning modes inserted "camaradas" into "welcome everyone", applying the
+# register instruction to add a word the speaker never said.
+#
+# Participates in the cache key via the model identifier -- changing it
+# invalidates every translation, which is correct, because it changes them.
+thinking           = "disabled"   # disabled | low | high | max
+
+[emit]
+newline = "crlf"
+bom     = false

@@ -1,0 +1,45 @@
+# The archive. Slugs are explicit and never derived from filenames -- the Session
+# and its Finished Cut have different names (`building_the_rci.mp4` vs
+# `Build The RCI.mp4`) and no rule maps between them.
+#
+# `source` must point at a Finished Cut. Sessions in ../Main Room/ and
+# ../Side Rooms/ are NOT eligible: re-editing after transcription silently
+# invalidates every timestamp in all fourteen tracks.
+#
+# 3 of 23 Finished Cuts exist today. Add the rest as editing completes.
+
+[[talk]]
+slug    = "multipolarity"
+title   = "Multipolarity"
+source  = "../Finished/Multipolarity.mp4"
+leadoff = "Recordings/Multipolarity/Multi-polarity  lead off 2026 - leadoff.md"
+
+[[talk]]
+slug    = "lenin-and-trotsky"
+title   = "Lenin and Trotsky"
+source  = "../Finished/Lenin and Trotsky.mp4"
+leadoff = "Recordings/Lenin and Trotsky/Lenin and Trotsky.docx"
+
+[[talk]]
+slug    = "build-the-rci"
+title   = "Build the RCI"
+source  = "../Finished/Build The RCI.mp4"
+# no leadoff document yet
+
+# --------------------------------------------------------------------------- #
+# Leadoff documents held for talks whose Finished Cut does not exist yet. They
+# still contribute glossary terms -- the glossary is global -- so they are listed
+# here without a source and skipped by ingest.
+# --------------------------------------------------------------------------- #
+
+# [[talk]]
+# slug    = "morality"
+# title   = "The Epstein class exposed: their morals and ours"
+# source  = "../Finished/Morality.mp4"
+# leadoff = "Recordings/Morals/Morals.txt"
+
+# [[talk]]
+# slug    = "maos-anti-imperialism"
+# title   = "Mao and anti-imperialism"
+# source  = "../Finished/Mao.mp4"
+# leadoff = "Recordings/Mao/Mao Anti-imperialist leadoff.pdf"

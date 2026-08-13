@@ -1,0 +1,51 @@
+row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
+44	A World of Debt	1	publication		multipolarity	yes	Un mundo de deuda	Un monde de dettes	Eine Welt der Schulden	Um Mundo de Dívidas	Un mondo di debito	Мир долгов
+27	Alessandro	1	person	ahlehsandroh	multipolarity	yes	Alessandro	Alessandro	Alessandro	Alessandro	Alessandro	Алессандро
+37	Alliance of Democracies	1	organisation		multipolarity	yes	Alianza de Democracias	Alliance des démocraties	Allianz der Demokratien	Aliança das Democracias	Alleanza delle Democrazie	Альянс демократий
+38	Anders Fogh Rasmussen	1	person	ahnders foh rahmuhsen	multipolarity	yes	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Андерс Фог Расмуссен
+5	Autonomous University of Barcelona	1	organisation		multipolarity	yes	Universidad Autónoma de Barcelona	Université autonome de Barcelone	Autonome Universität Barcelona	Universidade Autônoma de Barcelona	Università Autonoma di Barcellona	Автономный университет Барселоны
+28	BRICS	1	organisation	bricks	multipolarity	yes	BRICS	BRICS	BRICS	BRICS	BRICS	БРИКС
+17	CPUSA	1	organisation	C.P.U.S.A.	multipolarity	yes	Partido Comunista de EE. UU.	CPUSA	Kommunistische Partei der USA	Partido Comunista dos EUA	Partito Comunista degli Stati Uniti	Коммунистическая партия США
+30	CRS	1	organisation	C.R.S.	multipolarity	yes	CRS	CRS	CRS	CRS	CRS	Исследовательская служба Конгресса
+34	CSIS	1	organisation	C.S.I.S.	multipolarity	yes	CSIS	CSIS	CSIS	CSIS	CSIS	Центр стратегических и международных исследований
+46	Covert Regime Change	1	publication		multipolarity	yes	cambio de régimen encubierto	changement de régime clandestin	verdeckter Regimewechsel	mudança de regime encoberta	cambiamento di regime clandestino	скрытая смена режима
+35	DPI	1	publication	D.P.I.	multipolarity	yes	IPD	DPI	DPI	DPI	DPI	ДПИ
+48	Global Environmental Change	1	publication		multipolarity	yes	cambio ambiental global	changement environnemental global	Globaler Umweltwandel	Mudança Ambiental Global	Global Environmental Change	глобальные изменения окружающей среды
+47	Hickel	1	person		multipolarity	yes	Hickel	Hickel	Hickel	Hickel	Hickel	Хикель
+31	IFR	1	organisation	I.F.R.	multipolarity	yes	IFR	IFR	IFR	IFR	IFR	ИФР
+33	ITIF	1	organisation	I.T.I.F.	multipolarity	yes	ITIF	ITIF	ITIF	ITIF	ITIF	Фонд информационных технологий и инноваций
+42	James A. Lucas	1	person		multipolarity	yes	James A. Lucas	James A. Lucas	James A. Lucas	James A. Lucas	James A. Lucas	Джеймс А. Лукас
+12	Karl Kautsky	1	person	karl kowtskee	multipolarity	yes	Karl Kautsky	Karl Kautsky	Karl Kautsky	Karl Kautsky	Karl Kautsky	Карл Каутский
+4	Lancet	1	publication	lan set	multipolarity	yes	Lancet	Lancet	Lancet	Lancet	Lancet	Ланцет
+2	Lenin	1	person		multipolarity	yes	Lenin	Lénine	Lenin	Lênin	Lenin	Ленин
+1	Leon Trotsky	1	person	lee on trot skee	multipolarity	yes	León Trotski	Léon Trotski	Leo Trotzki	Leon Trótski	Lev Trotskij	Лев Троцкий
+45	Lindsey O'Rourke	1	person	linzee orurk	multipolarity	yes	Lindsey O'Rourke	Lindsey O'Rourke	Lindsey O'Rourke	Lindsey O'Rourke	Lindsey O'Rourke	Линдси О'Рурк
+15	Lula	1	person	loolah	multipolarity	yes	Lula	Lula	Lula	Lula	Lula	Лула
+24	NATO	1	organisation	naytoe	multipolarity	yes	OTAN	OTAN	NATO	OTAN	NATO	НАТО
+49	Nature Communications	1	publication		multipolarity	yes	Nature Communications	Nature Communications	Nature Communications	Nature Communications	Nature Communications	Нейчур Коммьюникейшнс
+36	Nira Data	1	organisation	neeruh daytuh	multipolarity	yes	Nira Data	Nira Data	Nira Data	Nira Data	Nira Data	Нира Дата
+13	Pedro Sánchez	1	person	pehdro sahnchez	multipolarity	yes	Pedro Sánchez	Pedro Sánchez	Pedro Sánchez	Pedro Sánchez	Pedro Sánchez	Педро Санчес
+14	Petro	1	person	pehtro	multipolarity	yes	Petro	Petro	Petro	Petro	Petro	Петро
+22	Putin	1	person	pootin	multipolarity	yes	Putin	Poutine	Putin	Putin	Putin	Путин
+40	Rendón	1	person	rendohn	multipolarity	yes	Rendón	Rendón	Rendón	Rendón	Rendón	Рендон
+39	Rodríguez	1	person	rohdreegez	multipolarity	yes	Rodríguez	Rodríguez	Rodríguez	Rodríguez	Rodríguez	Родригес
+3	South China Morning Post	1	publication		multipolarity	yes	South China Morning Post	South China Morning Post	South China Morning Post	South China Morning Post	South China Morning Post	Саут Чайна Морнинг Пост
+26	Trotsky	1	person	trotskee	multipolarity	yes	Trotski	Trotski	Trotzki	Trótski	Trotskij	Троцкий
+23	Trump	1	person		multipolarity	yes	Trump	Trump	Trump	Trump	Trump	Трамп
+43	UNCTAD	1	organisation	unktad	multipolarity	yes	UNCTAD	CNUCED	UNCTAD	CNUCED	UNCTAD	ЮНКТАД
+29	UNIDO	1	organisation	yoonidoh	multipolarity	yes	ONUDI	ONUDI	UNIDO	ONUDI	UNIDO	ЮНИДО
+32	WEF	1	organisation	W.E.F.	multipolarity	yes	Foro Económico Mundial	FEM	WEF	Fórum Econômico Mundial	WEF	ВЭФ
+41	Weisbrot	1	person	vicebrot	multipolarity	yes	Weisbrot	Weisbrot	Weisbrot	Weisbrot	Weisbrot	Вайсброт
+6	Bonapartism	2	concept	bon uh par tiz um	multipolarity	yes	bonapartismo	bonapartisme	Bonapartismus	Bonapartismo	bonapartismo	бонапартизм
+16	Communist Party of Russia	2	organisation		multipolarity	yes	Partido Comunista de Rusia	Parti communiste de Russie	Kommunistische Partei Russlands	Partido Comunista da Rússia	Partito Comunista di Russia	Коммунистическая партия России
+20	Democracy Perception Index	2	publication		multipolarity	yes	Índice de Percepción Democrática	Indice de perception de la démocratie	Demokratiewahrnehmungsindex	Índice de Percepção da Democracia	Indice di Percezione della Democrazia	Индекс восприятия демократии
+8	finance capital	2	concept		multipolarity	yes	capital financiero	capital financier	Finanzkapital	capital financeiro	capitale finanziario	финансовый капитал
+10	means of production	2	concept		multipolarity	yes	medios de producción	moyens de production	Produktionsmittel	meios de produção	mezzi di produzione	средства производства
+21	multipolar world order	2	concept		multipolarity	yes	orden mundial multipolar	ordre mondial multipolaire	multipolare Weltordnung	ordem mundial multipolar	ordine mondiale multipolare	многополярный миропорядок
+18	multipolar world theory	2	concept	mulltee pohler world theory	multipolarity	yes	teoría del mundo multipolar	théorie du monde multipolaire	Theorie der multipolaren Welt	teoria do mundo multipolar	teoria del mondo multipolare	теория многополярного мира
+50	multipolarity	2	concept		multipolarity	yes	multipolaridad	multipolarité	Multipolarität	multipolaridade	multipolarità	многополярность
+9	productive forces	2	concept		multipolarity	yes	fuerzas productivas	forces productives	Produktivkräfte	forças produtivas	forze produttive	производительные силы
+7	rentier	2	concept	ron tee ay	multipolarity	yes	rentista	rentier	Rentier	rentista	rentier	рантье
+25	superprofits	2	concept	super profits	multipolarity	yes	superganancias	surprofits	Superprofite	superlucros	superprofitti	сверхприбыли
+19	ultra-imperialism	2	concept		multipolarity	yes	ultraimperialismo	ultra-impérialisme	Ultraimperialismus	ultraimperialismo	ultra-imperialismo	ультраимпериализм
+11	unequal exchange	2	concept		multipolarity	yes	intercambio desigual	échange inégal	ungleicher Tausch	troca desigual	scambio ineguale	неэквивалентный обмен

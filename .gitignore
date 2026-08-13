@@ -1,0 +1,26 @@
+# Environment configuration & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & caches
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Data databases, media files & build output
+*.db
+archive.db
+work/
+out/
+raw/
+Recordings/
+
+# OS generated files
+.DS_Store
+._*
