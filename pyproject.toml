@@ -3,7 +3,7 @@ name = "subtitle-pipeline"
 version = "0.1.0"
 description = "Batch subtitle pipeline: Finished Cuts to fourteen SRT tracks each"
 requires-python = ">=3.12"
-dependencies = ["requests"]
+dependencies = ["requests", "pypdf", "budoux"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

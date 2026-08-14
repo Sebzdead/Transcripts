@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import re
 import unicodedata
 
 from pipeline import db
@@ -22,10 +23,21 @@ from pipeline.ingest import load_talks
 __all__ = ["normalise", "check_talk"]
 
 # Arabic and Urdu carry optional diacritics that never survive a round trip
-# intact, and Unicode offers several encodings of the same grapheme. Comparing
-# raw strings would report misses that are not misses.
+# intact, so they are stripped before comparison.
+#
+# The ranges below are ONLY marks. An earlier version used range(0x0610, 0x0653),
+# which also swallows the entire Arabic alphabet (letters live at 0x0621-0x064A)
+# -- every Arabic rendering normalised to the empty string, the empty string is
+# contained in everything, and Arabic scored a vacuous 100%. A false pass in one
+# of the seven languages nobody reads is the exact failure this stage exists to
+# prevent, so the ranges are spelled out rather than approximated.
 _STRIP = dict.fromkeys(
-    [c for c in range(0x0610, 0x0653)] + [0x064B, 0x0670, 0x200C, 0x200D]
+    list(range(0x0610, 0x0620))      # Quranic annotation marks
+    + list(range(0x064B, 0x0660))    # harakat (fatha, damma, kasra, sukun, ...)
+    + [0x0670]                       # superscript alef
+    + list(range(0x06D6, 0x06ED))    # more Quranic marks
+    + [0x0640]                       # tatweel (kashida) -- pure elongation
+    + [0x200C, 0x200D, 0x200E, 0x200F]  # ZWNJ / ZWJ / directional marks
 )
 
 
@@ -34,6 +46,19 @@ def normalise(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.casefold())
     text = text.translate(_STRIP)
     return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def contains_term(haystack: str, needle: str) -> bool:
+    """Whole-word containment for the English source side.
+
+    Plain substring matching made `EC` match inside "b-ec-ause", so every
+    sentence containing those two letters demanded the rendering of an acronym
+    nobody said. Short terms are the common case in this glossary (initials,
+    party abbreviations), so the boundary is not optional.
+    """
+    if not needle:
+        return False
+    return re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", haystack) is not None
 
 
 def check_talk(con, talk, langs) -> dict[str, tuple[int, int]]:
@@ -66,6 +91,15 @@ def check_talk(con, talk, langs) -> dict[str, tuple[int, int]]:
             (video["id"], lang.internal),
         ).fetchall()
 
+        # Normalise and compile ONCE per language, not once per sentence per
+        # term -- the naive form is O(sentences x terms) calls and takes longer
+        # than the translation it is checking.
+        prepared = [
+            (re.compile(rf"(?<!\w){re.escape(n)}(?!\w)"), normalise(rendering))
+            for term_en, rendering in pairs
+            if (n := normalise(term_en))
+        ]
+
         hits = misses = 0
         miss_ids: list[int] = []
         for row in rows:
@@ -75,10 +109,10 @@ def check_talk(con, talk, langs) -> dict[str, tuple[int, int]]:
                 continue
             source = normalise(row["edited_text"] or row["asr_text"])
             target = normalise(row["text"])
-            for term_en, rendering in pairs:
-                if normalise(term_en) not in source:
+            for pattern, rendering in prepared:
+                if not pattern.search(source):
                     continue
-                if normalise(rendering) in target:
+                if rendering and rendering in target:
                     hits += 1
                 else:
                     misses += 1

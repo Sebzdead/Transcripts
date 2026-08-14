@@ -275,3 +275,61 @@ def test_srt_shape():
     assert "\ufeff" not in srt  # no BOM
     blocks = [b for b in srt.split("\r\n\r\n") if b.strip()]
     assert len(blocks) == len(cues)
+
+
+# --------------------------------------------------------------------------- #
+# Phrase segmentation (budoux) for unspaced scripts
+# --------------------------------------------------------------------------- #
+
+CMN = profile_for("cmn")
+
+
+def _lines(text, profile=CMN, span=6.0):
+    cues, _ = layout_track([Sentence(id=0, text=text, start=0.0, end=span)], profile)
+    return [l for c in cues for l in c.lines]
+
+
+def test_socialism_is_not_split_mid_word():
+    """The M6 review case: 社会主义 came back as 社会主 / 义 -- the most central
+    term in the archive, cut in half."""
+    lines = _lines("以便我们在争取社会主义的斗争中武装自己。")
+    assert len(lines) > 1
+    joined = " / ".join(lines)
+    assert "社会主 /" not in joined
+    assert any("社会主义" in l for l in lines)
+
+
+def test_personal_name_kept_whole():
+    lines = _lines("现在，列夫·托洛茨基在1928年写了以下内容。")
+    assert any("托洛茨基" in l for l in lines)
+
+
+def test_digits_stay_together():
+    """budoux segments 1928 as 19 / 28; the Latin-run rule must still win."""
+    lines = _lines("现在，列夫·托洛茨基在1928年写了以下内容。")
+    assert any("1928" in l for l in lines)
+
+
+def test_no_line_exceeds_the_profile_width():
+    for text in ("以便我们在争取社会主义的斗争中武装自己。",
+                 "同时技术水平高，正如昨天若尔迪同志所说。",
+                 "理解这一切对意识和阶级斗争的影响。"):
+        for line in _lines(text):
+            assert len(line) <= CMN.max_chars_per_line
+
+
+def test_a_phrase_longer_than_the_line_still_wraps():
+    """The penalty is finite on purpose: an unbroken run wider than the line has
+    to break somewhere, and an ugly break beats no cue at all."""
+    assert _lines("语" * 40)
+
+
+def test_layout_stays_deterministic():
+    """I5 -- budoux must not introduce run-to-run variation."""
+    text = "以便我们在争取社会主义的斗争中武装自己。"
+    assert _lines(text) == _lines(text)
+
+
+def test_latin_layout_unaffected():
+    en = profile_for("en")
+    assert _lines("Comrades, welcome to the second day of the school.", en)

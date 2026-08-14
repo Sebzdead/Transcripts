@@ -27,7 +27,7 @@ from pipeline.ingest import load_talks
 
 __all__ = ["LAYOUT_VERSION", "build_track", "write_srt"]
 
-LAYOUT_VERSION = "1"
+LAYOUT_VERSION = "2"   # 2: budoux phrase segmentation for unspaced scripts
 
 
 def build_track(con, video_id: int, lang: Language):

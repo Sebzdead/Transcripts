@@ -311,6 +311,16 @@ only automated signal across the seven languages nobody on the team reads.
 
 ### S7 — layout
 
+**Chinese/Japanese/Thai line breaking uses `budoux`.** Every character is a legal
+break point in an unspaced script and most are terrible ones: without a
+segmenter, 29.7% of two-line Chinese cues split a word in half, including
+社会主义 (socialism). With it, 0.3%.
+
+It is a *penalty*, not a prohibition (`_PHRASE_PENALTY = 120`, sized against
+`_DISTANCE_PENALTY = 300`), so a phrase wider than the line still wraps rather
+than failing. Optional dependency: if `budoux` is absent the older heuristics
+still apply and layout degrades rather than breaks. `LAYOUT_VERSION = 2`.
+
 `cue_layout.layout_track(sentences, profile_for(lang))`. Pure, offline, free.
 Excluded sentences and non-speech markers dropped before layout. Persist
 `cue_runs` + `violations`.
@@ -381,7 +391,7 @@ Schema version in `PRAGMA user_version`. WAL mode.
 | ~~M4~~ | ✅ S4 import + `approve` | Round trip proven on real data: edit, delete, restore; split/bare/unknown refused |
 | ~~M5~~ | ✅ S5 + S6 + S7 + S8 on `es` | **`out/multipolarity/es.srt`, 2,425 cues** |
 | ~~M6~~ | ✅ All 14 tracks on Multipolarity, 33,241 cues | **zero errors; `budoux` decision is yours** |
-| **M7** | Full run, 23 talks | 322 SRTs; full rebuild reproduces byte-identically |
+| ~~M7~~ | ✅ 17 talks, 238 tracks, 518,878 cues | cps 1.6%; 43 errors in 3 talks; 5 talks still to edit |
 
 **M2 is the real go/no-go** — it decides the ASR configuration everything else
 depends on, and re-transcribing 57 hours after the fact is the most expensive

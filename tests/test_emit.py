@@ -130,3 +130,31 @@ def test_cues_never_overlap():
 
 def test_empty_track_produces_no_cues():
     assert layout_track([], ES)[0] == []
+
+
+# --------------------------------------------------------------------------- #
+# S6 regressions -- both of these were false readings of the ONLY automated
+# quality signal across the seven languages nobody on the team reads.
+# --------------------------------------------------------------------------- #
+
+
+def test_arabic_survives_normalisation():
+    """A strip range of 0x0610-0x0653 swallows the Arabic alphabet, not just its
+    diacritics. Every rendering normalised to "" , "" is in everything, and
+    Arabic scored a vacuous 100%."""
+    for word in ("أليساندرو", "بريكس", "عالم من الديون"):
+        assert normalise(word).strip(), f"{word!r} normalised away entirely"
+
+
+def test_short_terms_need_word_boundaries():
+    """`EC` matched inside "because", demanding an acronym's rendering in every
+    sentence containing those two letters."""
+    from pipeline.verify import contains_term
+    assert not contains_term(normalise("because there is a lot"), normalise("EC"))
+    assert contains_term(normalise("the EC met today"), normalise("EC"))
+
+
+def test_boundaries_do_not_break_normal_terms():
+    from pipeline.verify import contains_term
+    assert contains_term(normalise("the Comintern met"), normalise("Comintern"))
+    assert contains_term(normalise("Trotsky's position"), normalise("Trotsky"))

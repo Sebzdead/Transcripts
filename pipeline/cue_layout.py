@@ -187,6 +187,44 @@ class Violation:
 class _Atom:
     text: str
     space_after: bool
+    phrase_start: bool = True
+
+
+# --------------------------------------------------------------------------- #
+# Phrase segmentation for unspaced scripts
+# --------------------------------------------------------------------------- #
+
+# Every character is a legal break point in Chinese, Japanese and Thai, but most
+# are terrible ones. The penalties below approximate a segmenter; budoux is one.
+# Without it, "以便我们在争取社会主义的斗争中武装自己" breaks as
+# "...争取社会主 / 义的斗争..." -- splitting 社会主义 (socialism) mid-word.
+#
+# Optional: if budoux is not installed the heuristics below still apply, so
+# layout degrades rather than fails.
+_BUDOUX_PARSERS: dict[str, str] = {
+    "cmn": "load_default_simplified_chinese_parser",
+    "zh": "load_default_simplified_chinese_parser",
+    "ja": "load_default_japanese_parser",
+    "th": "load_default_thai_parser",
+}
+_parser_cache: dict[str, object | None] = {}
+
+
+def _phrase_parser(code: str):
+    """Return a cached budoux parser for `code`, or None."""
+    key = code.split("-")[0].lower()
+    if key not in _parser_cache:
+        loader = _BUDOUX_PARSERS.get(key)
+        parser = None
+        if loader:
+            try:
+                import budoux
+
+                parser = getattr(budoux, loader)()
+            except Exception:  # noqa: BLE001 - optional dependency, any failure
+                parser = None
+        _parser_cache[key] = parser
+    return _parser_cache[key]
 
 
 _SENTENCE_FINAL = ".!?…。！？"
@@ -202,6 +240,11 @@ _NO_BREAK_AFTER = "（「『［｛〔〈《“‘([{$£€#@"
 _CLINGS_TO_LEFT = "的了着过吗呢吧們们地得之"  # must not start a line
 _CLINGS_TO_RIGHT = "不而但并且或若如虽因所则被把将从对于在和与"  # must not end one
 _WEAK_PENALTY = 45.0
+
+# Cost of breaking inside a segmented phrase. Sized against _DISTANCE_PENALTY
+# (300) so a phrase boundary up to ~40% off the ideal split point still beats a
+# mid-phrase break dead on it.
+_PHRASE_PENALTY = 120.0
 
 
 def _readable_len(text: str) -> int:
@@ -246,7 +289,34 @@ def _atomize(text: str, profile: LangProfile) -> list[_Atom]:
         atoms.append(_Atom(ch, False))
     if buf:
         atoms.append(_Atom(buf, False))
-    return atoms
+    return _mark_phrases(atoms, profile)
+
+
+def _mark_phrases(atoms: list[_Atom], profile: LangProfile) -> list[_Atom]:
+    """Flag each atom with whether it begins a segmented phrase.
+
+    Atomisation is left exactly as it was -- this only records where breaks are
+    natural, so Latin runs and combining marks keep their existing handling.
+    """
+    parser = _phrase_parser(profile.code)
+    if parser is None or not atoms:
+        return atoms
+    try:
+        phrases = parser.parse("".join(a.text for a in atoms))
+    except Exception:  # noqa: BLE001 - never let layout fail on a helper
+        return atoms
+
+    # Character offsets at which a phrase begins.
+    starts, at = set(), 0
+    for phrase in phrases:
+        starts.add(at)
+        at += len(phrase)
+
+    out, pos = [], 0
+    for a in atoms:
+        out.append(replace(a, phrase_start=pos in starts))
+        pos += len(a.text)
+    return out
 
 
 def _join(atoms: Sequence[_Atom]) -> str:
@@ -274,6 +344,11 @@ def _break_score(left: _Atom, right: _Atom) -> float:
     if left.space_after:
         return 20.0  # ordinary word boundary
     score = 5.0  # mid-script break in an unspaced language
+    if not right.phrase_start:
+        # Breaking inside a segmented phrase splits a word. Heavily penalised
+        # rather than forbidden: a phrase longer than the line width still has
+        # to break somewhere, and an ugly break beats no cue at all.
+        score -= _PHRASE_PENALTY
     if right.text[0] in _CLINGS_TO_LEFT:
         score -= _WEAK_PENALTY
     if last in _CLINGS_TO_RIGHT:

@@ -27,7 +27,7 @@ from pathlib import Path
 
 from pipeline import db
 from pipeline.config import TARGETS, Language, load_env, load_settings
-from pipeline.deepseek import DeepSeek
+from pipeline.deepseek import DeepSeek, DeepSeekError
 from pipeline.documents import extract_text
 from pipeline.ingest import load_talks
 
@@ -131,6 +131,40 @@ class Term:
     notes: str
 
 
+# The prompt forbids these, but with reasoning disabled the model follows
+# negative instructions loosely, so the rule is enforced here instead. Every
+# pattern below was an actual extracted "term": 1,250,000 / 13% / 1924 /
+# 30 July 1925 / Africa / a whole quoted sentence.
+_REJECT = (
+    re.compile(r"^[\d\s,.%£$€+-]+$"),                       # pure numbers
+    re.compile(r"^(1[6-9]|20)\d{2}s?$"),                     # bare years
+    re.compile(r"^\d{1,2}\s+\w+\s+(1[6-9]|20)\d{2}$", re.I),  # dates
+    re.compile(r"^\d+([.,]\d+)*\s*(%|per\s*cent)$", re.I),   # percentages
+)
+
+# Deliberately looser than MAX_VOCAB_WORDS. That six-word cap is Speechmatics'
+# and is enforced in `additional_vocab`; applying it here as well would reject
+# legitimate book titles ("Contribution to the Critique of Political Economy")
+# while doing nothing about the actual problem, which is quoted sentences.
+MAX_TERM_WORDS = 8
+
+
+def is_useful_term(term: str) -> bool:
+    """Reject what a translator never needed pinned in the first place.
+
+    A glossary entry costs twice: it takes space in the prompt for every batch
+    containing it, and it makes S6 report a "miss" whenever the rendering does
+    not appear -- so noise here degrades the one automated quality signal that
+    works across the languages nobody reads.
+    """
+    t = term.strip()
+    if not t or len(t) < 2:
+        return False
+    if len(t.split()) > MAX_TERM_WORDS:
+        return False          # a quoted sentence, not a term
+    return not any(p.match(t) for p in _REJECT)
+
+
 def normalise_sounds_like(value: str) -> str:
     """Coerce a pronunciation into the format Speechmatics actually wants.
 
@@ -209,15 +243,27 @@ def chunk_document(text: str, target_words: int = 1200) -> list[str]:
 def extract_terms(client: DeepSeek, text: str) -> list[Term]:
     """Pull candidate terms out of one leadoff document."""
     raw_terms: list[dict] = []
+    failed = 0
     for chunk in chunk_document(text):
-        payload = client.json_chat(_EXTRACT_SYSTEM, chunk)
+        try:
+            payload = client.json_chat(_EXTRACT_SYSTEM, chunk)
+        except DeepSeekError as exc:
+            # A model that loops on one passage must not cost us the other
+            # seventeen talks. The glossary is additive and re-runnable, so a
+            # lost chunk is a few missing terms, not a broken archive.
+            failed += 1
+            print(f"    chunk skipped: {str(exc)[:140]}", file=sys.stderr)
+            continue
         raw_terms.extend(payload.get("terms") or [])
+    if failed:
+        print(f"    {failed} chunk(s) failed; re-run `glossary build` to retry them",
+              file=sys.stderr)
 
     terms: list[Term] = []
     seen: set[str] = set()
     for raw in raw_terms:
         name = (raw.get("term") or "").strip()
-        if not name or name.casefold() in seen:
+        if not name or name.casefold() in seen or not is_useful_term(name):
             continue
         seen.add(name.casefold())
         sounds = tuple(
@@ -522,7 +568,8 @@ def write_tsv(con: sqlite3.Connection, path: Path, *, all_langs: bool = False) -
 def cmd_build(args: argparse.Namespace) -> int:
     settings = load_settings()
     con = db.connect(settings.db_path)
-    client = DeepSeek(model=settings.translate_model)
+    client = DeepSeek(model=settings.translate_model,
+                      thinking=settings.translate_thinking)
 
     if args.reset:
         verified = con.execute(
@@ -548,7 +595,11 @@ def cmd_build(args: argparse.Namespace) -> int:
             return 1
         text = extract_text(talk.leadoff)
         print(f"{talk.slug}: {len(text.split()):,} words from {talk.leadoff.name}")
-        terms = extract_terms(client, text)
+        try:
+            terms = extract_terms(client, text)
+        except Exception as exc:  # noqa: BLE001 - one talk must not stop the rest
+            print(f"  FAILED: {type(exc).__name__}: {str(exc)[:160]}", file=sys.stderr)
+            continue
         added, skipped = upsert_terms(con, terms, talk.slug)
         print(f"  {len(terms)} extracted -> {added} new, {skipped} already known")
 

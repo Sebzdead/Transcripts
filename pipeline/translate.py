@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import hashlib
+import re
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -55,6 +56,21 @@ NON_LATIN = frozenset({"cmn", "hi", "bn", "ur", "ar", "ru"})
 # model is told the budget up front. Cheaper than discovering it at S7 and
 # retranslating.
 CPS_PRESSURE = 17.0
+
+# Sentences with nothing to translate. A bare number, an initial, or a URL reads
+# identically in all fourteen tracks, and asking the model to "translate" one is
+# where it returns malformed JSON -- every persistent failure in the first full
+# run was one of these ("172.", "26.5%.", "W.", "wellreadlinebooks.com.").
+_NOTHING_TO_TRANSLATE = re.compile(
+    r"^[\W\d]*$"                       # digits, punctuation, symbols only
+    r"|^\w\.?$"                        # a single letter or initial
+    r"|^\S+\.(com|org|net|co\.uk)\.?$",  # a bare URL
+    re.IGNORECASE,
+)
+
+
+def is_translatable(text: str) -> bool:
+    return not _NOTHING_TO_TRANSLATE.match(text.strip())
 
 _SYSTEM = """\
 You translate subtitles for a recorded political conference.
@@ -268,7 +284,7 @@ def translate_talk(con, talk, lang: Language, settings, client: DeepSeek) -> Sta
     pending: list[dict] = []
     for s in sentences:
         key = cache_key(s["text"], lang.internal, gversion, PROMPT_VERSION, model)
-        if s["lang"] == lang.internal:
+        if s["lang"] == lang.internal or not is_translatable(s["text"]):
             rows.append((s["id"], lang.internal, s["text"], key, "passthrough",
                          PROMPT_VERSION, gversion, "ok", db.now()))
             stats.add(passthrough=1)
