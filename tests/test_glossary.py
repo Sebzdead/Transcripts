@@ -104,13 +104,16 @@ def test_vocab_omits_sounds_like_when_absent(con):
     assert "sounds_like" not in additional_vocab(con)[0]
 
 
-def test_overlong_terms_fail_loudly(con):
+def test_overlong_terms_are_excluded_and_reported(con, capsys):
     """Speechmatics drops entries over six words silently. Silence is the
     problem -- a glossary term that never reached ASR looks like a term the
-    speaker never said."""
+    speaker never said. So leave it out here and say so, but keep it in the
+    glossary: the cap belongs to ASR vocab, and the term still fixes translation.
+    """
     _term(con, "one two three four five six seven")
-    with pytest.raises(ValueError, match="silently dropped"):
-        additional_vocab(con)
+    _term(con, "Comintern")
+    assert [e["content"] for e in additional_vocab(con)] == ["Comintern"]
+    assert "one two three four five six seven" in capsys.readouterr().err
 
 
 def test_six_words_is_allowed(con):

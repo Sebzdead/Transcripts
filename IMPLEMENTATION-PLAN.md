@@ -148,11 +148,13 @@ glossary**. Markdown, docx, pdf and txt all in scope (`Morals.txt` is plain,
    you can read (es/fr/de/pt/it/ru) visible; the other seven frozen but hidden.
 5. **You verify. `glossary_version` is bumped and frozen.**
 
-Validate entry length locally and fail loudly: Speechmatics silently drops
-`additional_vocab` entries over six words. The 1,000-entry cap will not bind.
-
-Three leadoff documents (*Enlightenment*, *Yugoslavia*, *1929 crash*) have no
-matching recording. They still contribute terms — glossary is global.
+Validate entry length locally: Speechmatics silently drops `additional_vocab`
+entries over six words. Over-long terms are **left out of `additional_vocab` and
+reported**, not rejected from the glossary — the six-word cap belongs to that one
+submission parameter, while the term itself still fixes translation at S5 and is
+still checked at S6. Refusing the whole glossary over *The Economic and
+Philosophical Manuscripts of 1844* would delete a real entry to satisfy a
+constraint that does not apply to it. The 1,000-entry cap will not bind (806).
 
 ### S1 — transcribe
 
@@ -392,6 +394,7 @@ Schema version in `PRAGMA user_version`. WAL mode.
 | ~~M5~~ | ✅ S5 + S6 + S7 + S8 on `es` | **`out/multipolarity/es.srt`, 2,425 cues** |
 | ~~M6~~ | ✅ All 14 tracks on Multipolarity, 33,241 cues | **zero errors; `budoux` decision is yours** |
 | ~~M7~~ | ✅ 17 talks, 238 tracks, 518,878 cues | cps 1.6%; 43 errors in 3 talks; 5 talks still to edit |
+| ~~M8~~ | ✅ **Archive complete — 23 talks, 322 tracks, 707,702 cues** | cps 1.8%; 43 errors (0.006%); 1 sentence untranslated in 1 track |
 
 **M2 is the real go/no-go** — it decides the ASR configuration everything else
 depends on, and re-transcribing 57 hours after the fact is the most expensive
@@ -432,8 +435,18 @@ has run end to end on real material.
    add later since layout is pure.
 5. **DeepSeek balance is $6.61.** Ample for the pilot (<$2), short of the full
    archive ($15–50). Top up before M7.
-6. **20 of 23 Finished Cuts do not exist yet.** M7 waits on editing, nothing
-   before it does.
+6. ~~20 of 23 Finished Cuts do not exist yet.~~ **Closed.** All 23 are edited and
+   ingested. The seventeen already processed have since had their source WAVs and
+   leadoff documents cleared off disk; `talks.toml` still names them, and the
+   FLACs in `work/` plus the database hold everything the pipeline needs.
+7. **A global glossary means a global cache key.** Adding the last five talks'
+   214 terms bumped `glossary_version` (`g-1bcfc9645718`), which by I4
+   invalidates the translation cache for the eighteen earlier talks. Nothing
+   recomputes on its own and the 252 SRTs on disk are untouched — but re-running
+   `translate` on an old talk now retranslates it from scratch rather than
+   hitting cache. That is the designed price of one accumulating glossary, and
+   the alternative (per-talk glossaries) was rejected because "permanent
+   revolution" must come out identically in Turkish in all 23 talks.
 7. **Speechmatics rate unconfirmed** ($0.13–0.30/hr from public sources). Your
    portal shows what the two existing jobs cost, which settles it exactly.
 
@@ -455,6 +468,9 @@ has run end to end on real material.
 | cps repair pass | ≈ $0.30 |
 | Layout, emit | $0 |
 | **Total** | **$15–35** |
+
+**Actual, archive complete: about $10.** The last five talks cost roughly $1.30 in
+translation (9,959 calls, 5.77M in, 2.84M out) plus $1.50–3.50 of ASR for 11.6 h.
 
 **With reasoning on this would have been ~$180**, and the first Spanish run took
 5m33s instead of 8s. That single setting is the whole cost model; nothing else on

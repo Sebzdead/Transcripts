@@ -364,6 +364,14 @@ def additional_vocab(con: sqlite3.Connection) -> list[dict[str, object]]:
     Every verified term goes in -- the 1,000-entry cap is far more headroom than
     this archive will use, and a term first seen in the Mao leadoff may well be
     spoken during the Multipolarity discussion.
+
+    Terms longer than MAX_VOCAB_WORDS are left out and reported. The six-word cap
+    belongs to *this function*, not to the glossary: "The Economic and
+    Philosophical Manuscripts of 1844" is useless as ASR vocab and valuable as a
+    translation term, and refusing the whole glossary over it would delete a real
+    entry to satisfy a constraint that only applies here. What the report guards
+    against is Speechmatics dropping them *silently*; counted and printed is not
+    silent.
     """
     rows = con.execute(
         "SELECT term_en, sounds_like FROM glossary"
@@ -383,10 +391,12 @@ def additional_vocab(con: sqlite3.Connection) -> list[dict[str, object]]:
                 entry["sounds_like"] = sounds
         entries.append(entry)
     if overlong:
-        raise ValueError(
-            f"{len(overlong)} glossary term(s) exceed {MAX_VOCAB_WORDS} words and "
-            f"would be silently dropped by Speechmatics. Shorten or delete them:\n  "
-            + "\n  ".join(overlong)
+        print(
+            f"  note: {len(overlong)} glossary term(s) exceed {MAX_VOCAB_WORDS} words "
+            f"and are not submitted as ASR vocab. They remain in the glossary and "
+            f"still fix translation and verification:\n    "
+            + "\n    ".join(overlong),
+            file=sys.stderr,
         )
     if len(entries) > 1000:
         raise ValueError(

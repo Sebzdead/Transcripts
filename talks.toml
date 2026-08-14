@@ -6,7 +6,7 @@
 # ../Side Rooms/ are NOT eligible: re-editing after transcription silently
 # invalidates every timestamp in all fourteen tracks.
 #
-# 3 of 23 Finished Cuts exist today. Add the rest as editing completes.
+# 23 of 23 Finished Cuts exist today.
 
 [[talk]]
 slug    = "multipolarity"
@@ -14,108 +14,140 @@ title   = "Multipolarity"
 source  = "../Finished/Multipolarity.mp4"
 leadoff = "Recordings/Processed/Multipolarity/Multi-polarity  lead off 2026 - leadoff.md"
 
-# --- 17 talks staged in Recordings/Unprocessed. Verified as Finished Cuts
-#     by duration against their raw Sessions (ratios 0.36-0.66). ---
+# --- 17 talks, processed. Verified as Finished Cuts by duration against their
+#     raw Sessions (ratios 0.36-0.66). Moved to Recordings/Processed once done. ---
 
 [[talk]]
 slug    = "1926-strike"
 title   = "Lessons of the 1926 General Strike"
-source  = "Recordings/Unprocessed/1926 Strike/1926 GENERAL STRIKE.wav"
-leadoff = "Recordings/Unprocessed/1926 Strike/Lessons of the 1926 general strike.md"
+source  = "Recordings/Processed/1926 Strike/1926 GENERAL STRIKE.wav"
+leadoff = "Recordings/Processed/1926 Strike/Lessons of the 1926 general strike.md"
 
 [[talk]]
 slug    = "american-revolution"
 title   = "The USA at 250"
-source  = "Recordings/Unprocessed/American Rev/American rev.wav"
-leadoff = "Recordings/Unprocessed/American Rev/The USA at 250_ revolution and counterrevolution in America.md"
+source  = "Recordings/Processed/American Rev/American rev.wav"
+leadoff = "Recordings/Processed/American Rev/The USA at 250_ revolution and counterrevolution in America.md"
 
 [[talk]]
 slug    = "build-the-rci"
 title   = "Build the RCI"
-source  = "Recordings/Unprocessed/Build the RCI/Build The RCI.wav"
-leadoff = "Recordings/Unprocessed/Build the RCI/[WS copy] World School org lead off 2026 WS.md"
+source  = "Recordings/Processed/Build the RCI/Build The RCI.wav"
+leadoff = "Recordings/Processed/Build the RCI/[WS copy] World School org lead off 2026 WS.md"
 
 [[talk]]
 slug    = "cosmology"
 title   = "A New Era in Cosmology"
-source  = "Recordings/Unprocessed/Cosmology/Cosmology.wav"
-leadoff = "Recordings/Unprocessed/Cosmology/A new era in cosmology 2026 LEAD OFF.md"
+source  = "Recordings/Processed/Cosmology/Cosmology.wav"
+leadoff = "Recordings/Processed/Cosmology/A new era in cosmology 2026 LEAD OFF.md"
 
 [[talk]]
 slug    = "cuba"
 title   = "Cuba"
-source  = "Recordings/Unprocessed/Cuba/Cuba.wav"
-leadoff = "Recordings/Unprocessed/Cuba/Faced with unbearable imperialist pressure, Cuba moves towards capitalist restoration.md"
+source  = "Recordings/Processed/Cuba/Cuba.wav"
+leadoff = "Recordings/Processed/Cuba/Faced with unbearable imperialist pressure, Cuba moves towards capitalist restoration.md"
 
 [[talk]]
 slug    = "economics"
 title   = "From Adam Smith to Karl Marx"
-source  = "Recordings/Unprocessed/Economics/Economics.wav"
-leadoff = "Recordings/Unprocessed/Economics/From Adam Smith to Karl Marx_ The Wealth of Nations and Das Kapital.md"
+source  = "Recordings/Processed/Economics/Economics.wav"
+leadoff = "Recordings/Processed/Economics/From Adam Smith to Karl Marx_ The Wealth of Nations and Das Kapital.md"
 
 [[talk]]
 slug    = "fascism"
 title   = "What is Fascism?"
-source  = "Recordings/Unprocessed/Fascism/Fascism.wav"
-leadoff = "Recordings/Unprocessed/Fascism/What is Fascism_ And is it an imminent threat today_.md"
+source  = "Recordings/Processed/Fascism/Fascism.wav"
+leadoff = "Recordings/Processed/Fascism/What is Fascism_ And is it an imminent threat today_.md"
 
 [[talk]]
 slug    = "france-1936"
 title   = "France: the Popular Front and the General Strike of 1936"
-source  = "Recordings/Unprocessed/France 1936/France 1936.wav"
-leadoff = "Recordings/Unprocessed/France 1936/France_ the Popular Front and the general strike of May-June 1936.md"
+source  = "Recordings/Processed/France 1936/France 1936.wav"
+leadoff = "Recordings/Processed/France 1936/France_ the Popular Front and the general strike of May-June 1936.md"
 
 [[talk]]
 slug    = "lenin-and-trotsky"
 title   = "Lenin and Trotsky"
-source  = "Recordings/Unprocessed/Lenin and Trotsky/Lenin and Trotsky.wav"
-leadoff = "Recordings/Unprocessed/Lenin and Trotsky/Lenin and Trotsky.docx"
+source  = "Recordings/Processed/Lenin and Trotsky/Lenin and Trotsky.wav"
+leadoff = "Recordings/Processed/Lenin and Trotsky/Lenin and Trotsky.docx"
 
 [[talk]]
 slug    = "mao"
 title   = "Mao and Anti-Imperialism"
-source  = "Recordings/Unprocessed/Mao/Mao.wav"
-leadoff = "Recordings/Unprocessed/Mao/Mao Anti-imperialist leadoff.pdf"
+source  = "Recordings/Processed/Mao/Mao.wav"
+leadoff = "Recordings/Processed/Mao/Mao Anti-imperialist leadoff.pdf"
 
 [[talk]]
 slug    = "marx"
 title   = "The Algebra of Revolution"
-source  = "Recordings/Unprocessed/Marx/Marx.wav"
-leadoff = "Recordings/Unprocessed/Marx/What is Marxism series_ Episode 1 The Algebra of Revolution.md"
+source  = "Recordings/Processed/Marx/Marx.wav"
+leadoff = "Recordings/Processed/Marx/What is Marxism series_ Episode 1 The Algebra of Revolution.md"
 
 [[talk]]
 slug    = "morality"
 title   = "The Epstein Class Exposed"
-source  = "Recordings/Unprocessed/Morality/Morality.wav"
-leadoff = "Recordings/Unprocessed/Morality/Morals.txt"
+source  = "Recordings/Processed/Morality/Morality.wav"
+leadoff = "Recordings/Processed/Morality/Morals.txt"
 
 [[talk]]
 slug    = "rojava"
 title   = "Why was the Rojava Revolution Defeated?"
-source  = "Recordings/Unprocessed/Rojava/Rojava.wav"
-leadoff = "Recordings/Unprocessed/Rojava/Why was the Rojava Revolution defeated_ – exclusive interview with Fred Weston.md"
+source  = "Recordings/Processed/Rojava/Rojava.wav"
+leadoff = "Recordings/Processed/Rojava/Why was the Rojava Revolution defeated_ – exclusive interview with Fred Weston.md"
 
 [[talk]]
 slug    = "shostakovich"
 title   = "Shostakovich"
-source  = "Recordings/Unprocessed/Shostakovic/Shostakovic.wav"
-leadoff = "Recordings/Unprocessed/Shostakovic/Shostakovich, the musical conscience of the Russian Revolution.md"
+source  = "Recordings/Processed/Shostakovic/Shostakovic.wav"
+leadoff = "Recordings/Processed/Shostakovic/Shostakovich, the musical conscience of the Russian Revolution.md"
 
 [[talk]]
 slug    = "social-democracy"
 title   = "The Struggle Against Reformism"
-source  = "Recordings/Unprocessed/Social Democracy/Social Democracy.wav"
-leadoff = "Recordings/Unprocessed/Social Democracy/The struggle against reformism.md"
+source  = "Recordings/Processed/Social Democracy/Social Democracy.wav"
+leadoff = "Recordings/Processed/Social Democracy/The struggle against reformism.md"
 
 [[talk]]
 slug    = "world-perspectives"
 title   = "World Perspectives 2026"
-source  = "Recordings/Unprocessed/WP/WP.wav"
-leadoff = "Recordings/Unprocessed/WP/2026 kicks off to the sound of imperialist war drums and class struggle.md"
+source  = "Recordings/Processed/WP/WP.wav"
+leadoff = "Recordings/Processed/WP/2026 kicks off to the sound of imperialist war drums and class struggle.md"
 
 [[talk]]
 slug    = "yugoslavia"
 title   = "The Yugoslav Revolution and Stalinism"
-source  = "Recordings/Unprocessed/Yugoslavia/Yugoslavia.wav"
-leadoff = "Recordings/Unprocessed/Yugoslavia/Yugoslav Revolution and Stalinism leadoff.docx"
+source  = "Recordings/Processed/Yugoslavia/Yugoslavia.wav"
+leadoff = "Recordings/Processed/Yugoslavia/Yugoslav Revolution and Stalinism leadoff.docx"
 
+# --- 5 talks staged in Recordings/Unprocessed, the last of the archive. ---
+
+[[talk]]
+slug    = "1929-crash"
+title   = "1929 and the Great Depression"
+source  = "Recordings/Unprocessed/1929 crash/1929.wav"
+leadoff = "Recordings/Unprocessed/1929 crash/1929 Crash.pdf"
+
+[[talk]]
+slug    = "art"
+title   = "Marxism and Art"
+source  = "Recordings/Unprocessed/Art/Art.wav"
+leadoff = "Recordings/Unprocessed/Art/Marxism and art_ introduction to Trotsky's writings on Art and Culture.md"
+
+[[talk]]
+slug    = "chavez"
+title   = "Hugo Chávez and the Venezuelan Revolution"
+source  = "Recordings/Unprocessed/Chavez/Chavez.wav"
+leadoff = "Recordings/Unprocessed/Chavez/Hugo Chávez and the Venezuelan Revolution.md"
+
+[[talk]]
+slug    = "enlightenment"
+title   = "The Enlightenment"
+# The filename really does carry a double dot.
+source  = "Recordings/Unprocessed/Enlightenment/Enlightenment..wav"
+leadoff = "Recordings/Unprocessed/Enlightenment/Enlightenment.docx"
+
+[[talk]]
+slug    = "progress"
+title   = "Progress, Decline and the Marxist View of History"
+source  = "Recordings/Unprocessed/Progress/Progress.wav"
+leadoff = "Recordings/Unprocessed/Progress/Progress, decline and the Marxist view of history.md"
