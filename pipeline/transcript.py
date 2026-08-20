@@ -146,9 +146,9 @@ def _review_report(rows: list) -> str:
                    f"speaker {first['speaker']} — {status}")
         out.append("")
         for r in run:
-            out.append(f"    [{r['idx']:04d}] es  {r['asr_text']}")
+            out.append(f"    [{r['idx']:04d}] es  {db.effective_text(r)}")
         for r in english[:2]:
-            out.append(f"    [{r['idx']:04d}] en  {r['asr_text']}")
+            out.append(f"    [{r['idx']:04d}] en  {db.effective_text(r)}")
         out.append("")
 
     if unrendered:
@@ -164,7 +164,8 @@ def export(con, talk, settings) -> Path:
     if not video:
         raise SystemExit(f"{talk.slug}: not ingested")
     rows = con.execute(
-        "SELECT idx, asr_text, edited_text, start_s, end_s, speaker, lang, flag,"
+        "SELECT idx, asr_text, edited_text, corrected_text, start_s, end_s,"
+        " speaker, lang, flag,"
         " excluded FROM sentences WHERE video_id = ? ORDER BY idx", (video["id"],)
     ).fetchall()
     if not rows:
@@ -187,7 +188,7 @@ def export(con, talk, settings) -> Path:
     for r in rows:
         if r["excluded"]:
             continue
-        text = r["edited_text"] if r["edited_text"] is not None else r["asr_text"]
+        text = db.effective_text(r)
         lines.append(format_line(r["idx"], r["start_s"], r["speaker"], r["lang"], text))
 
     path = out_dir / "transcript.md"
@@ -277,7 +278,8 @@ def import_transcript(con, talk, settings, *, dry_run: bool = False) -> ImportRe
     rows = {
         r["idx"]: r
         for r in con.execute(
-            "SELECT idx, asr_text, edited_text, excluded, flag FROM sentences"
+            "SELECT idx, asr_text, edited_text, corrected_text, excluded, flag"
+            " FROM sentences"
             " WHERE video_id = ? ORDER BY idx", (video["id"],)
         )
     }
@@ -300,7 +302,7 @@ def import_transcript(con, talk, settings, *, dry_run: bool = False) -> ImportRe
     result = ImportResult(0, 0, 0, 0)
     updates: list[tuple] = []
     for idx, row in rows.items():
-        current = row["edited_text"] if row["edited_text"] is not None else row["asr_text"]
+        current = db.effective_text(row)
         line = by_idx.get(idx)
 
         if line is None:
@@ -325,7 +327,11 @@ def import_transcript(con, talk, settings, *, dry_run: bool = False) -> ImportRe
             result.edited += 1
             # An edit that merely restores the ASR text clears the override
             # rather than storing a redundant copy, so cache keys stay stable.
-            new_edit = None if line.text == row["asr_text"] else line.text
+            # The baseline is the corrected text, not the raw ASR: accepting a
+            # machine correction must not be recorded as a human edit, or every
+            # corrected sentence would look hand-touched forever.
+            baseline = row["corrected_text"] or row["asr_text"]
+            new_edit = None if line.text == baseline else line.text
             updates.append((new_edit, 0, idx))
         elif row["excluded"]:
             updates.append((row["edited_text"], 0, idx))

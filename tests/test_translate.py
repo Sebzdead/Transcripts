@@ -9,9 +9,11 @@ from __future__ import annotations
 import pytest
 
 from pipeline.config import lang_by_internal
+from pipeline.deepseek import DeepSeekError, _decode_json
 from pipeline.translate import (
     NON_LATIN,
     build_messages,
+    _looks_echoed,
     cache_key,
     validate_response,
 )
@@ -187,3 +189,58 @@ def test_non_latin_set_matches_the_matrix():
     from pipeline.config import TARGETS
     codes = {t.internal for t in TARGETS}
     assert NON_LATIN <= codes
+
+
+# -- response decoding -------------------------------------------------------
+#
+# The model reliably closes its JSON object and then sometimes keeps talking.
+# Rejecting the whole response for that costs a batch: fifteen sentences get
+# re-requested individually, and a sentence that fails twice is dropped from
+# the track. These pin the tolerance, and pin that truncation still fails.
+
+def test_trailing_prose_after_the_object_is_ignored():
+    assert _decode_json('{"translations": {"1": "Hola"}}\n\nHope that helps!') == {
+        "translations": {"1": "Hola"}
+    }
+
+
+def test_fenced_json_is_unwrapped():
+    assert _decode_json('```json\n{"translations": {"1": "Hola"}}\n```') == {
+        "translations": {"1": "Hola"}
+    }
+
+
+def test_bare_object_still_parses():
+    assert _decode_json('{"translations": {"1": "Hola"}}') == {
+        "translations": {"1": "Hola"}
+    }
+
+
+def test_truncated_object_still_raises():
+    # A half-written object has no complete value to recover, and accepting a
+    # partial translation silently would be worse than failing.
+    with pytest.raises(DeepSeekError):
+        _decode_json('{"translations": {"1": "Ho')
+
+
+# -- the echo check ----------------------------------------------------------
+#
+# Byte-identical output into a non-Latin script means the model echoed rather
+# than translated -- except for a single-token proper noun, which is routinely
+# left in Latin script and where identity is the right answer.
+
+def test_echoed_sentence_is_still_rejected():
+    assert _looks_echoed("The state is a weapon.", "The state is a weapon.", RU)
+
+
+def test_single_token_proper_noun_is_not_an_echo():
+    # "Vox" into Chinese or Russian comes back as "Vox", correctly.
+    assert not _looks_echoed("Vox", "Vox", RU)
+
+
+def test_latin_target_is_never_an_echo():
+    assert not _looks_echoed("The state is a weapon.", "The state is a weapon.", ES)
+
+
+def test_a_real_translation_is_not_an_echo():
+    assert not _looks_echoed("Государство", "The state", RU)

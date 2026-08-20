@@ -123,11 +123,36 @@ def test_hash_changes_with_model(settings):
     )
 
 
+AUDIO_A = "a" * 64
+AUDIO_B = "b" * 64
+
+
 def test_different_configs_write_different_files(settings):
     """I10: re-transcription writes a new file, it never overwrites."""
     raw = Path("raw")
-    a = raw_path_for(raw, "pilot", config_hash(build_config(settings, [])))
-    b = raw_path_for(raw, "pilot", config_hash(build_config(settings, [], model="melia-1")))
+    a = raw_path_for(raw, "pilot", config_hash(build_config(settings, [])), AUDIO_A)
+    b = raw_path_for(
+        raw, "pilot", config_hash(build_config(settings, [], model="melia-1")), AUDIO_A
+    )
     assert a != b
     assert a.parent == b.parent == raw / "asr"
     assert a.name.startswith("pilot.") and a.suffix == ".json"
+
+
+def test_recut_audio_writes_a_different_file(settings):
+    """Same config, new cut. Keyed on the config alone these collided, and I10
+    refused the write after the job had already run -- losing a paid result that
+    Speechmatics will not serve again."""
+    raw = Path("raw")
+    digest = config_hash(build_config(settings, []))
+    assert raw_path_for(raw, "pilot", digest, AUDIO_A) != raw_path_for(
+        raw, "pilot", digest, AUDIO_B
+    )
+
+
+def test_same_config_and_audio_is_the_same_file(settings):
+    raw = Path("raw")
+    digest = config_hash(build_config(settings, []))
+    assert raw_path_for(raw, "pilot", digest, AUDIO_A) == raw_path_for(
+        raw, "pilot", digest, AUDIO_A
+    )

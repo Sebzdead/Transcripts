@@ -17,11 +17,12 @@ from pathlib import Path
 __all__ = [
     "SCHEMA_VERSION",
     "connect",
+    "effective_text",
     "migrate",
     "now",
 ]
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 DEFAULT_PATH = Path("archive.db")
 
@@ -36,6 +37,7 @@ DEFAULT_PATH = Path("archive.db")
 #   videos      + approved_at, leadoff_path   (the human gate; I2)
 #   words       + language                    (bilingual pack tags each word)
 #   sentences   + lang                        (Spanish is a language, not a flag)
+#   sentences   + corrected_text (v2)         (attested ASR garbles; I12)
 #   uploads     dropped                       (no publish stage)
 
 _V1 = """
@@ -165,7 +167,17 @@ CREATE INDEX idx_trans_lang      ON translations (lang, status);
 CREATE INDEX idx_violations_run  ON violations (cue_run_id, severity);
 """
 
-MIGRATIONS: dict[int, str] = {1: _V1}
+# v2 adds the machine-correction layer. Three text columns, in precedence
+# order edited > corrected > asr, each answering a different question:
+# asr_text is what was heard and never changes; corrected_text is what the
+# correction rules say it should have been, recomputed from scratch on every
+# run so a rule can be withdrawn as easily as added; edited_text is what a
+# human decided, and always wins.
+_V2 = """
+ALTER TABLE sentences ADD COLUMN corrected_text TEXT;
+"""
+
+MIGRATIONS: dict[int, str] = {1: _V1, 2: _V2}
 
 
 # --------------------------------------------------------------------------- #
@@ -193,6 +205,24 @@ def connect(path: Path | str = DEFAULT_PATH, *, migrate_on_open: bool = True) ->
     if migrate_on_open:
         migrate(con)
     return con
+
+
+def effective_text(row) -> str:
+    """The text every downstream stage must use.
+
+    Precedence is edited > corrected > asr, and it lives here rather than being
+    spelled out at each call site because getting it wrong is silent: the
+    translation would simply be of the uncorrected sentence, and nothing would
+    fail.
+    """
+    for key in ("edited_text", "corrected_text"):
+        try:
+            value = row[key]
+        except (IndexError, KeyError):
+            continue
+        if value is not None:
+            return value
+    return row["asr_text"]
 
 
 def migrate(con: sqlite3.Connection) -> int:

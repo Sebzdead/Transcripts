@@ -1,0 +1,92 @@
+# Attested ASR garbles from the human proofread of the first cut.
+# See GARBLES.md for the full findings and ../Transcript checking/transcript-review.md.
+#
+# wrong   what the recogniser produced (matched case-insensitively, on word boundaries)
+# right   what the speaker said
+# scope   "all", or one talk slug when the wrong form is a real word elsewhere
+# notes   where it was attested
+#
+# Rules are applied in a single pass, longest pattern first, so order here does
+# not matter. Add nothing you have not seen in a transcript.
+wrong	right	scope	notes
+Ingalls	Engels	all	americanrev 01:27:42, recurs 3x
+Alan Goodes	Alan Woods	all	Chavez 00:28:23
+Erwin Fisher	Irving Fisher	all	1929 00:50:18
+Willis Oley	Willis Hawley	all	1929 01:04:02
+Smooth Hawley	Smoot-Hawley	all	1929 leadoff PDF
+Kredit Anstall	Creditanstalt	all	1929 leadoff PDF
+Bishop Barkley	Bishop Berkeley	all	cosmology 00:16:47
+Bishop Barclay	Bishop Berkeley	all	cosmology 00:29:10
+Meyer Hall	Meyerhold	all	shostakovich 01:02:18
+Isaac Webel	Isaak Babel	all	shostakovich 01:02:18
+Milo and Gilas	Milovan Djilas	all	shostakovich 01:18:04
+Klaus von Clausewitz	Carl von Clausewitz	all	world-perspectives 00:40:11
+Klozewitz	Clausewitz	all	world-perspectives 00:40:23
+Kowtsky	Kautsky	all	social-democracy
+Kowtski	Kautsky	all	social-democracy
+al-Qaeda base	cadre base	all	build-the-rci 04:11:59
+Al Qaedas	cadres	all	social-democracy 02:32:43
+Hiram Hiram	Hieronymus Bosch	all	build-the-rci 03:37:25
+initiative mood of production	Asiatic mode of production	all	progress 01:43:56, recurs
+Komin forum	Cominform	all	yugoslavia 00:01:05
+Callahan	Callaghan	all	social-democracy 01:33:50
+Arnold Rudge	Arnold Ruge	all	marx cue 206
+Althusarians	Althusserians	all	marx cue 57
+Babov	Babeuf	all	marx cue 1433
+Bryning	Brüning	all	fascism
+wellreadlinebooks.com	wellredbooks.com	all	economics 01:29:06
+Great Purchase	Great Purge	all	yugoslavia 01:52
+volley bearing	Bolivarian	all	chavez cue 35; corrected by hand in the first cut
+journalist strike	general strike	1926-strike	01:30:11, twice in the central point
+# --- scoped: the wrong form is a real word or name in other talks ---
+Vronsky	Trotsky	lenin-and-trotsky	00:32:40; the Art talk discusses Tolstoy
+Lennon	Lenin	multipolarity	01:57:13; John Lennon is plausible in the Art talk
+Leibniz	Liebknecht	social-democracy	00:12:34; the real Leibniz belongs to enlightenment
+Wilhelm Leibniz	Wilhelm Liebknecht	social-democracy	00:12:34
+Webel	Bebel	social-democracy	00:12:34
+Gummy	Camus	enlightenment	01:25:10
+Gaby	Camus	enlightenment	01:28:07
+Gito	Djido	shostakovich	01:18:04
+Ojalan	Öcalan	rojava	inconsistent spellings
+Chatham Library	Chetham's Library	marx	cue 1219
+Chatham Museum	Chetham's Library	marx	cue 1219
+genes in particular	Jeans in particular	cosmology	recurred in the second cut at 0:29:25
+Chavez	Chávez	all	orthographic consistency; the glossary term is Hugo Chávez
+Ocalan	Öcalan	all	orthographic consistency; the glossary term is Öcalan
+Jalan	Öcalan	rojava	0:53:04; "Jalan" is a real word, so this stays scoped
+counterfeit of Abdullah	portrait of Abdullah	rojava	1:06:16; "counterfeit" alone is a real word, so match the phrase
+caders	cadres	all	build-the-rci: 10 occurrences against 4 correct "cadres"; not a word in any target language
+cader	cadre	all	build-the-rci 0:15:12, 2:32:21, 4:06:29; singular of the above
+sources revolution	socialist revolution	all	build-the-rci 4:06:55; phrase-matched, "sources" alone is a real word
+Melenchon	Mélenchon	all	orthographic consistency; the glossary term is Jean-Luc Mélenchon
+trotskist	Trotskyist	all	build-the-rci 1:49:32
+Trotskyers	Trotskyists	all	build-the-rci 3:25:54
+Antares	Antaeus	build-the-rci	3:37:28; Antares is a real star, so this stays scoped
+campus styles	campus stalls	build-the-rci	1:05:52; phrase-matched, "styles" alone is a real word
+handle my heart	hand on my heart	build-the-rci	4:02:02; phrase-matched
+Smoot Holy	Smoot-Hawley	all	1929-crash 1:05:29, 1:06:06; second garble of the same act as "Smooth Hawley"
+Martin Wolff	Martin Wolf	all	1929-crash 0:04:47, 2:04:47; the FT commentator spells it with one f
+Zinovyev	Zinoviev	all	lenin-and-trotsky 1:02:15; 1:30:49 has both spellings in one sentence
+Mangioni	Mangione	all	morality; 5 occurrences against 1 correct "Mangione" at 0:44:29
+Victor Burger	Victor Berger	all	social-democracy 1:13:33; the Milwaukee congressman
+Ramsey McDonnell	Ramsay MacDonald	all	social-democracy 1:22:35; the Labour prime minister
+Ramsey McDonald	Ramsay MacDonald	all	social-democracy 0:41:11; same name, second garble
+Stalinsdale	Stolichnaya	all	lenin-and-trotsky 1:22:29; the vodka label in the anecdote
+Stilish Life	Stolichnaya	lenin-and-trotsky	1:22:37; third garble of the same brand in the same anecdote
+Lasalleans	Lassalleans	social-democracy	0:12:22; scoped, "La Salle" is a real name elsewhere
+Lasallians	Lassalleans	social-democracy	0:19:13; second spelling of the same word
+Lasallean	Lassallean	social-democracy	singular of the above
+Lasalle	Lassalle	social-democracy	Ferdinand Lassalle; scoped, "La Salle" is a real name elsewhere
+Rice faction	Reiss faction	lenin-and-trotsky	1:19:22; paired with the Butenko faction, so Reiss; "rice" is a real word
+Vladi	Vlady	art	1:36:33; the muralist Vlady, son of Victor Serge
+Trombone	Trumbo	art	0:13:52; the blacklisted screenwriter. Scoped -- "trombone" is an instrument
+black life movement	Black Lives movement	morality	0:44:29
+Larke	Locke	all	enlightenment 0:27:32; 2 occurrences against 6 correct "Locke"
+in the sense census	in the senses	enlightenment	0:26:33; Locke's maxim, "nothing in the mind that was not first in the senses"
+first in the census	first in the senses	enlightenment	0:27:32; same maxim, second garble; "census" is a real word so match the phrase
+Pibert	Pivert	all	france-1936 1:08:43; Marceau Pivert, spelled correctly elsewhere in the same talk
+Petain	Pétain	all	orthographic consistency; 4 accented against 4 unaccented in france-1936
+Saunders	Sanders	fascism	0:19:05, 0:22:36; listed with Syriza, Podemos and Corbyn. Scoped -- Saunders is a real surname
+Shostak Shostakovich	Shostakovich	all	shostakovich 0:13:37; ASR stutter on the name
+the Thor	the Thaw	shostakovich	1:25:06, 1:29:16; the Khrushchev Thaw. Scoped -- Thor is a real name
+poor access deal	port access deal	multipolarity	1:24:57; Togo and Sao Tome, so port. Phrase-matched

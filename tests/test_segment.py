@@ -228,3 +228,74 @@ def test_mean_confidence_ignores_punctuation():
 
 def test_empty_input_yields_nothing():
     assert build_sentences(parse_words({"results": []})) == []
+
+
+# --------------------------------------------------------------------------- #
+# The database path
+# --------------------------------------------------------------------------- #
+
+
+def _segment_env(tmp_path):
+    """A video with one done ASR job whose raw JSON is on disk."""
+    import json
+    from dataclasses import dataclass
+    from pathlib import Path
+
+    from pipeline import db
+    from pipeline.asr import config_hash, current_config
+    from pipeline.ingest import Talk
+
+    @dataclass(frozen=True)
+    class _S:
+        asr_model: str = "melia-1"
+        asr_language: str = "multi"
+        asr_domain: str = ""
+        asr_operating_point: str = "enhanced"
+        asr_diarization: str = "speaker"
+        max_span_s: float = 20.0
+        min_span_s: float = 0.3
+
+    con = db.connect(tmp_path / "a.db")
+    con.execute(
+        "INSERT INTO videos (id, slug, title, source_path, audio_path, audio_sha256,"
+        " duration_s, created_at, approved_at, status)"
+        " VALUES (1,'t','T','s','a','h',10,'now','2026-08-13T00:00:00Z','approved')"
+    )
+    raw = tmp_path / "raw.json"
+    raw.write_text(json.dumps(_payload([
+        _w("Comrades", 0.0, 0.5), _p(".", 0.5, eos=True),
+        _w("Welcome", 1.0, 1.5), _p(".", 1.5, eos=True),
+    ])), encoding="utf-8")
+    settings = _S()
+    con.execute(
+        "INSERT INTO asr_jobs (video_id, provider_job_id, config_hash, audio_sha256,"
+        " status, submitted_at, completed_at, raw_path)"
+        " VALUES (1,'j',?, 'h', 'done', 'now', 'now', ?)",
+        (config_hash(current_config(settings, con)), str(raw)),
+    )
+    talk = Talk(slug="t", title="T", source=Path("x"), leadoff=None)
+    return con, talk, settings
+
+
+def test_segment_writes_sentences(tmp_path):
+    from pipeline.segment import segment
+
+    con, talk, settings = _segment_env(tmp_path)
+    n = segment(con, talk, settings, low_conf=0.55, force=True)
+    assert n == 2
+    con.close()
+
+
+def test_resegmenting_revokes_approval(tmp_path):
+    """I2 means a human read *this* transcript. Re-segmenting replaces every
+    sentence, so an approval carried over from the previous cut would let S5
+    spend on text nobody has seen."""
+    from pipeline.segment import segment
+
+    con, talk, settings = _segment_env(tmp_path)
+    assert con.execute("SELECT approved_at FROM videos").fetchone()[0] is not None
+    segment(con, talk, settings, low_conf=0.55, force=True)
+    row = con.execute("SELECT approved_at, status FROM videos").fetchone()
+    assert row["approved_at"] is None
+    assert row["status"] == "segmented"
+    con.close()

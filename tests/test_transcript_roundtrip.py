@@ -228,3 +228,67 @@ def test_blank_lines_below_the_body_are_fine(tmp_path):
     p.write_text(format_line(0, 0, "S1", "en", "one") + "\n\n\n", encoding="utf-8")
     by_idx, problems = read_transcript(p)
     assert problems == [] and len(by_idx) == 1
+
+
+# --------------------------------------------------------------------------- #
+# Interaction with S2b corrections -- edited > corrected > asr
+# --------------------------------------------------------------------------- #
+
+
+@pytest.fixture()
+def corrected(env):
+    """The pilot with sentence 0 machine-corrected, re-exported."""
+    con, talk, settings, path = env
+    con.execute(
+        "UPDATE sentences SET corrected_text = 'Okay, welcome comrades.' WHERE idx = 0"
+    )
+    export(con, talk, settings)
+    return con, talk, settings, path
+
+
+def _edited(con, idx=0):
+    return con.execute(
+        "SELECT edited_text FROM sentences WHERE idx = ?", (idx,)
+    ).fetchone()["edited_text"]
+
+
+def test_export_shows_the_corrected_text(corrected):
+    _, _, _, path = corrected
+    assert "Okay, welcome comrades." in path.read_text(encoding="utf-8")
+
+
+def test_accepting_a_correction_is_not_recorded_as_a_human_edit(corrected):
+    """Otherwise every corrected sentence looks hand-touched forever, and the
+    correction could never be withdrawn."""
+    con, talk, settings, _ = corrected
+    result = import_transcript(con, talk, settings)
+    assert result.edited == 0
+    assert _edited(con) is None
+
+
+def test_editing_a_corrected_line_still_registers(corrected):
+    con, talk, settings, path = corrected
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "Okay, welcome comrades.", "Okay, welcome back comrades."
+        ),
+        encoding="utf-8",
+    )
+    result = import_transcript(con, talk, settings)
+    assert result.edited == 1
+    assert _edited(con) == "Okay, welcome back comrades."
+
+
+def test_reverting_a_correction_by_hand_is_an_edit(corrected):
+    """Typing the raw ASR text back is a decision to override the rule, so it
+    must be stored -- not mistaken for 'unchanged'."""
+    con, talk, settings, path = corrected
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "Okay, welcome comrades.", "Okay, welcome everyone."
+        ),
+        encoding="utf-8",
+    )
+    result = import_transcript(con, talk, settings)
+    assert result.edited == 1
+    assert _edited(con) == "Okay, welcome everyone."

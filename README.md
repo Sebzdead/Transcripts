@@ -30,29 +30,34 @@ Designed for ease of use, the pipeline keeps humans in control where it matters 
             │
             ▼
    ┌─────────────────┐
-   │  5. Export MD   │  Generates transcript.en.md for editing
+   │   5. Correct    │  Repairs known ASR garbles (corrections.tsv)
+   └────────┬────────┘
+            │
+            ▼
+   ┌─────────────────┐
+   │  6. Export MD   │  Generates transcript.md for editing
    └────────┬────────┘
             │
        🧑‍💻  HUMAN REVIEW GATE (You edit the markdown file)
             │
             ▼
    ┌─────────────────┐
-   │   6. Approve    │  Locks English & unblocks translation
+   │   7. Approve    │  Locks English & unblocks translation
    └────────┬────────┘
             │
             ▼
    ┌─────────────────┐
-   │  7. Translate   │  AI translation via DeepSeek (13 languages)
+   │  8. Translate   │  AI translation via DeepSeek (13 languages)
    └────────┬────────┘
             │
             ▼
    ┌─────────────────┐
-   │    8. Verify    │  Checks mandatory glossary terms & names
+   │    9. Verify    │  Checks mandatory glossary terms & names
    └────────┬────────┘
             │
             ▼
    ┌─────────────────┐
-   │ 9. Emit Subtitles│ Lays out timing & generates 14 .srt files
+   │10. Emit Subtitles│ Lays out timing & generates 14 .srt files
    └─────────────────┘
 ```
 
@@ -149,23 +154,23 @@ python -m pipeline.segment --slug multipolarity
 ---
 
 ### Step 5: Export for Human Review 🧑‍💻
-Export the English transcript into a readable Markdown document (`transcript.en.md`):
+Export the English transcript into a readable Markdown document (`transcript.md`):
 ```bash
 python -m pipeline.transcript export --slug multipolarity
 ```
 This generates a file at:
-`out/multipolarity/transcript.en.md`
+`out/multipolarity/transcript.md`
 
 ---
 
 ### Step 6: Review and Edit the English Transcript
 
-Open `out/multipolarity/transcript.en.md` in any text editor (VS Code, Typora, Obsidian, or TextEdit).
+Open `out/multipolarity/transcript.md` in any text editor (VS Code, Typora, Obsidian, or TextEdit).
 
 #### What to look for during review:
 1. **Fix misheard names or terms**: E.g., replace misheard speaker surnames or technical terms with correct spellings.
 2. **Delete unwanted sections**: If there are Spanish consecutive interpretation gaps or accidental background noise captured in the text, simply delete those lines or sections.
-3. **Save your edits**: Save `transcript.en.md`.
+3. **Save your edits**: Save `transcript.md`.
 
 To test your edits before approving:
 ```bash
@@ -252,7 +257,7 @@ python -m pipeline.segment
 ```
 
 #### Q: What if I notice a mistake in the English after translating?
-Edit `out/<slug>/transcript.en.md` and re-run `python -m pipeline.transcript approve --slug <slug>`. The system will automatically detect which sentences changed and update only the necessary translations without wasting API calls.
+Edit `out/<slug>/transcript.md` and re-run `python -m pipeline.transcript approve --slug <slug>`. The system will automatically detect which sentences changed and update only the necessary translations without wasting API calls.
 
 #### Q: Where are files stored?
 - `archive.db`: SQLite database storing all transcripts, timestamps, and translation states.
@@ -263,5 +268,5 @@ Edit `out/<slug>/transcript.en.md` and re-run `python -m pipeline.transcript app
 ---
 
 ## 💡 Key Design Rules (For Operators)
-1. **Never edit `.srt` files directly.** Always edit `transcript.en.md` and let `emit` build the SRT files so timing, layout, and character limits are preserved automatically.
+1. **Never edit `.srt` files directly.** Always edit `transcript.md` and let `emit` build the SRT files so timing, layout, and character limits are preserved automatically.
 2. **Never re-edit a video file after ingest.** Re-editing the audio track invalidates all timestamps across all 14 subtitle tracks!

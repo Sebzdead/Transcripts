@@ -350,6 +350,14 @@ def segment(con, talk, settings, *, low_conf: float, force: bool = False) -> int
     )
     con.execute("DELETE FROM sentences WHERE video_id = ?", (video["id"],))
     con.execute("DELETE FROM words WHERE video_id = ?", (video["id"],))
+    # The approval was of a transcript that no longer exists. I2 means "a human
+    # read THIS text", and S5 only checks that approved_at is non-NULL -- so
+    # leaving it set here would let translation spend on sentences nobody has
+    # seen, which is exactly the thing the gate exists to prevent.
+    con.execute(
+        "UPDATE videos SET approved_at = NULL, status = 'segmented' WHERE id = ?",
+        (video["id"],),
+    )
     con.executemany(
         "INSERT INTO words (video_id, idx, text, start_s, end_s, confidence,"
         " speaker, language, is_punct) VALUES (?,?,?,?,?,?,?,?,?)",

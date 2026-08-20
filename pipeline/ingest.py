@@ -130,6 +130,15 @@ def check_is_finished(source: Path, finished_dir: Path, *, allow_unfinished: boo
     )
 
 
+def _staleness(talk: Talk, dest: Path, existing) -> str | None:
+    """Why the extracted FLAC no longer represents the source, or None."""
+    if existing["source_path"] != str(talk.source):
+        return f"source moved to {talk.source}"
+    if talk.source.stat().st_mtime > dest.stat().st_mtime:
+        return "source is newer than the extracted audio"
+    return None
+
+
 def ingest(con, talk: Talk, settings, *, allow_unfinished: bool, force: bool) -> bool:
     """Returns True if work was done, False if this was a no-op."""
     if not talk.source.exists():
@@ -138,16 +147,27 @@ def ingest(con, talk: Talk, settings, *, allow_unfinished: bool, force: bool) ->
 
     dest = settings.work_dir / f"{talk.slug}.flac"
     existing = con.execute(
-        "SELECT id, audio_sha256, audio_path FROM videos WHERE slug = ?", (talk.slug,)
+        "SELECT id, audio_sha256, audio_path, source_path FROM videos WHERE slug = ?",
+        (talk.slug,)
     ).fetchone()
 
     if dest.exists() and existing and not force:
-        digest = sha256_file(dest)
-        if digest == existing["audio_sha256"]:
-            print(f"{talk.slug}: already ingested ({digest[:12]}), nothing to do")
-            return False
-        print(f"{talk.slug}: FLAC on disk does not match the database "
-              f"({digest[:12]} vs {existing['audio_sha256'][:12]}); re-extracting")
+        # The skip must be justified against the SOURCE, not against our own
+        # output. Comparing the FLAC to the database only proves the FLAC has
+        # not rotted -- it says nothing about whether the Finished Cut was
+        # re-edited since, and a re-cut source that silently fails to ingest is
+        # worse than one that fails loudly: I1 never fires, so every timestamp
+        # in fourteen tracks ends up describing a video that no longer exists.
+        stale = _staleness(talk, dest, existing)
+        if stale:
+            print(f"{talk.slug}: {stale}; re-extracting")
+        else:
+            digest = sha256_file(dest)
+            if digest == existing["audio_sha256"]:
+                print(f"{talk.slug}: already ingested ({digest[:12]}), nothing to do")
+                return False
+            print(f"{talk.slug}: FLAC on disk does not match the database "
+                  f"({digest[:12]} vs {existing['audio_sha256'][:12]}); re-extracting")
 
     print(f"{talk.slug}: extracting audio from {talk.source.name}")
     extract_audio(talk.source, dest)

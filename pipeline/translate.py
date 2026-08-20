@@ -214,7 +214,7 @@ def validate_response(
         if not text:
             problems.append(f"id {idx} came back empty")
             continue
-        if lang.internal in NON_LATIN and text == wanted[idx]["text"]:
+        if _looks_echoed(text, wanted[idx]["text"], lang):
             problems.append(f"id {idx} echoed the source instead of translating")
             continue
         accepted[idx] = text
@@ -268,11 +268,12 @@ def translate_talk(con, talk, lang: Language, settings, client: DeepSeek) -> Sta
     sentences = [
         {
             "id": r["id"], "idx": r["idx"],
-            "text": r["edited_text"] if r["edited_text"] is not None else r["asr_text"],
+            "text": db.effective_text(r),
             "start_s": r["start_s"], "end_s": r["end_s"], "lang": r["lang"],
         }
         for r in con.execute(
-            "SELECT id, idx, asr_text, edited_text, start_s, end_s, lang FROM sentences"
+            "SELECT id, idx, asr_text, edited_text, corrected_text, start_s, end_s,"
+            " lang FROM sentences"
             " WHERE video_id = ? AND excluded = 0 ORDER BY idx", (video["id"],)
         )
     ]
@@ -414,7 +415,8 @@ def repair_cps(con, talk, lang: Language, settings, client: DeepSeek) -> tuple[i
 
     video = con.execute("SELECT id FROM videos WHERE slug = ?", (talk.slug,)).fetchone()
     rows = con.execute(
-        "SELECT DISTINCT s.id, s.idx, s.asr_text, s.edited_text, s.start_s, s.end_s,"
+        "SELECT DISTINCT s.id, s.idx, s.asr_text, s.edited_text, s.corrected_text,"
+        " s.start_s, s.end_s,"
         " s.lang src_lang, t.text FROM violations v"
         " JOIN cue_runs cr ON cr.id = v.cue_run_id"
         " JOIN sentences s ON s.id = v.sentence_id"
@@ -443,7 +445,7 @@ def repair_cps(con, talk, lang: Language, settings, client: DeepSeek) -> tuple[i
             span = max(r["end_s"] - r["start_s"], 0.1)
             budget = max(int(span * profile.max_cps), 12)
             budgets[r["idx"]] = budget
-            source = r["edited_text"] or r["asr_text"]
+            source = db.effective_text(r)
             parts.append(
                 f'{r["idx"]}:\n  english: {source}\n  current: {r["text"]}\n'
                 f'  limit: {budget} characters (currently {len(r["text"])})\n'
@@ -459,7 +461,7 @@ def repair_cps(con, talk, lang: Language, settings, client: DeepSeek) -> tuple[i
             new = str(got.get(str(r["idx"]), "")).strip()
             if not new or len(new) >= len(r["text"]):
                 continue
-            key = cache_key(r["edited_text"] or r["asr_text"], lang.internal,
+            key = cache_key(db.effective_text(r), lang.internal,
                             gversion, PROMPT_VERSION, model)
             con.execute("UPDATE translations SET text = ? WHERE sentence_id = ? AND lang = ?",
                         (new, r["id"], lang.internal))
@@ -508,6 +510,22 @@ def main(argv: list[str] | None = None) -> int:
     con.close()
     return 0
 
+
+def _looks_echoed(text: str, source: str, lang: Language) -> bool:
+    """Did the model hand back the source instead of translating it?
+
+    Byte-identical output in a different script is reliable evidence of that --
+    with one exception. A source that is a single token is usually a proper
+    noun ("Vox", "Syriza"), and those are routinely left in Latin script even
+    in Chinese or Russian, so identity there is the correct answer rather than
+    a failure. Requiring a space keeps the check on the case it was written
+    for: a whole echoed sentence, which always has one.
+    """
+    if lang.internal not in NON_LATIN:
+        return False
+    if text != source:
+        return False
+    return " " in source.strip()
 
 if __name__ == "__main__":
     raise SystemExit(main())

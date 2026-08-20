@@ -112,8 +112,17 @@ def config_hash(config: dict[str, Any]) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
-def raw_path_for(raw_dir: Path, slug: str, digest: str) -> Path:
-    return raw_dir / "asr" / f"{slug}.{digest[:8]}.json"
+def raw_path_for(raw_dir: Path, slug: str, digest: str, audio_sha256: str) -> Path:
+    """One file per (config, audio) pair -- both, because the transcript is a
+    function of both.
+
+    Keyed on the config hash alone, a re-cut talk collides with its own previous
+    transcript and I10 refuses the write *after* the job has already run and
+    been paid for. Speechmatics job records expire, so that result is simply
+    lost. Including the audio hash keeps I10 exactly as strong and lets the
+    first cut's transcript stay on disk beside the new one.
+    """
+    return raw_dir / "asr" / f"{slug}.{digest[:8]}.{audio_sha256[:8]}.json"
 
 
 def model_takes_vocab(settings, model: str | None = None) -> bool:
@@ -225,7 +234,7 @@ def transcribe(con, talk, settings, client: Speechmatics, *,
         vocab = _vocab(con, provisional=provisional)
     config = build_config(settings, vocab, language=language, domain=domain, model=model)
     digest = config_hash(config)
-    raw_path = raw_path_for(settings.raw_dir, talk.slug, digest)
+    raw_path = raw_path_for(settings.raw_dir, talk.slug, digest, video["audio_sha256"])
 
     existing = con.execute(
         "SELECT id, status, raw_path FROM asr_jobs WHERE video_id = ? AND config_hash = ?"

@@ -133,12 +133,7 @@ class DeepSeek:
                 f"reasoning against a max_tokens of {max_tokens:,}. "
                 f"Raise max_tokens or ask for less in one call."
             )
-        try:
-            return json.loads(content)
-        except json.JSONDecodeError as exc:
-            raise DeepSeekError(
-                f"model returned unparseable JSON: {exc}\n{content[:500]}"
-            ) from exc
+        return _decode_json(content)
 
     def _post(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         last: Exception | None = None
@@ -169,3 +164,32 @@ class DeepSeek:
                 time.sleep(min(2**attempt + random.random(), 30.0))
 
         raise DeepSeekError(f"giving up after {self.max_retries + 1} attempts: {last}")
+
+
+def _decode_json(content: str) -> Any:
+    """Parse the model's answer, tolerating trailing prose.
+
+    The model reliably emits a complete JSON object and then sometimes keeps
+    talking -- a closing remark, a stray fence. `json.loads` rejects the whole
+    response for that, which costs an entire batch: fifteen sentences get
+    re-requested one at a time, and a sentence that fails the same way twice is
+    dropped from the track altogether. `raw_decode` reads the first complete
+    value and reports where it stopped, so the trailing text is ignored rather
+    than fatal. Truncated output still raises -- a half-written object has no
+    complete value to find, which is the case we do want to fail on.
+    """
+    text = content.strip()
+    if text.startswith("```"):
+        # ```json ... ``` -- drop the fence line and anything after the close.
+        text = text.split("\n", 1)[-1] if "\n" in text else text
+        fence = text.rfind("```")
+        if fence != -1:
+            text = text[:fence]
+        text = text.strip()
+    try:
+        value, _end = json.JSONDecoder().raw_decode(text)
+    except json.JSONDecodeError as exc:
+        raise DeepSeekError(
+            f"model returned unparseable JSON: {exc}\n{content[:500]}"
+        ) from exc
+    return value

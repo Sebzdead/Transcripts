@@ -85,7 +85,8 @@ def check_talk(con, talk, langs) -> dict[str, tuple[int, int]]:
             results[lang.internal] = (0, 0)
             continue
         rows = con.execute(
-            "SELECT t.id, s.asr_text, s.edited_text, s.lang src_lang, t.text"
+            "SELECT t.id, s.asr_text, s.edited_text, s.corrected_text,"
+            " s.lang src_lang, t.text"
             " FROM translations t JOIN sentences s ON s.id = t.sentence_id"
             " WHERE s.video_id = ? AND t.lang = ? AND s.excluded = 0",
             (video["id"], lang.internal),
@@ -107,7 +108,7 @@ def check_talk(con, talk, langs) -> dict[str, tuple[int, int]]:
             # English glossary would be meaningless.
             if row["src_lang"] == lang.internal:
                 continue
-            source = normalise(row["edited_text"] or row["asr_text"])
+            source = normalise(db.effective_text(row))
             target = normalise(row["text"])
             for pattern, rendering in prepared:
                 if not pattern.search(source):

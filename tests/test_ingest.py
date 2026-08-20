@@ -101,3 +101,51 @@ def test_sha256_is_over_content(tmp_path):
     assert sha256_file(a) == sha256_file(b)
     b.write_bytes(b"different")
     assert sha256_file(a) != sha256_file(b)
+
+
+# --------------------------------------------------------------------------- #
+# Staleness -- a re-cut source must never be silently skipped
+# --------------------------------------------------------------------------- #
+
+import os
+import time
+
+from pipeline.ingest import Talk, _staleness
+
+
+class _Row(dict):
+    def __getitem__(self, k):  # sqlite3.Row-like access
+        return dict.__getitem__(self, k)
+
+
+def _pair(tmp_path, *, source_name="cut.mp4"):
+    src = tmp_path / source_name
+    src.write_bytes(b"source")
+    dest = tmp_path / "talk.flac"
+    dest.write_bytes(b"flac")
+    # Make the FLAC unambiguously newer than the source.
+    os.utime(src, (1_000_000, 1_000_000))
+    os.utime(dest, (2_000_000, 2_000_000))
+    talk = Talk(slug="talk", title="T", source=src, leadoff=None)
+    return talk, dest, _Row(source_path=str(src))
+
+
+def test_unchanged_source_is_not_stale(tmp_path):
+    talk, dest, row = _pair(tmp_path)
+    assert _staleness(talk, dest, row) is None
+
+
+def test_recut_source_is_stale(tmp_path):
+    """The bug this exists for: comparing the extracted FLAC to the database
+    only proves the FLAC has not rotted. Re-cutting the video left the old
+    audio in place, ingest reported 'nothing to do', and I1 never fired."""
+    talk, dest, row = _pair(tmp_path)
+    os.utime(talk.source, (3_000_000, 3_000_000))
+    assert _staleness(talk, dest, row) == "source is newer than the extracted audio"
+
+
+def test_moved_source_is_stale(tmp_path):
+    talk, dest, row = _pair(tmp_path)
+    moved = Talk(slug="talk", title="T", source=tmp_path / "other.mp4", leadoff=None)
+    (tmp_path / "other.mp4").write_bytes(b"source")
+    assert _staleness(moved, dest, row).startswith("source moved to")

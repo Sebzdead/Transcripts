@@ -20,7 +20,8 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 652	Ai Siqi	1	person	eye see chee	mao	yes	Ai Siqi	Ai Siqi	Ai Siqi	Ai Siqi	Ai Siqi	Ай Сыци
 586	Alan	1	person	alan	lenin-and-trotsky	yes	Alan	Alan	Alan	Alan	Alan	Алан
 384	Alan Guth	1	person	alan guth	cosmology	yes	Alan Guth	Alan Guth	Alan Guth	Alan Guth	Alan Guth	Алан Гут
-739	Alan Woods	1	person	al an woodz	morality	yes	Alan Woods	Alan Woods	Alan Woods	Alan Woods	Alan Woods	Алан Вудс
+739	Alan Woods	1	person	al an woodz, al an gudz	morality	yes	Alan Woods	Alan Woods	Alan Woods	Alan Woods	Alan Woods	Алан Вудс
+1647	Albert Camus	1	person	al bare ka moo, ka moo	transcript-review	yes	Albert Camus	Albert Camus	Albert Camus	Albert Camus	Albert Camus	Альбер Камю
 1128	Aleksandar Karadjeordjevic	1	person	ahleksahndar kahrahjorjehvich	yugoslavia	yes	Aleksandar Karadjordjević	Aleksandar Karadjordjević	Aleksandar Karadjeordjevic	Aleksandar Karadjeordjevic	Aleksandar Karadjeordjevic	Александр Карагеоргиевич
 27	Alessandro	1	person	ahlehsandroh	multipolarity	yes	Alessandro	Alessandro	Alessandro	Alessandro	Alessandro	Алессандро
 1106	Alex Pretti	1	person	alex pretti	world-perspectives	yes	Alex Pretti	Alex Pretti	Alex Pretti	Alex Pretti	Alex Pretti	Алекс Претти
@@ -33,6 +34,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 37	Alliance of Democracies	1	organisation		multipolarity	yes	Alianza de Democracias	Alliance des démocraties	Allianz der Demokratien	Aliança das Democracias	Alleanza delle Democrazie	Альянс демократий
 1208	Alphabet	1	organisation	alfabet	1929-crash	yes	alfabeto	alphabet	Alphabet	alfabeto	Alfabeto	алфавит
 1044	Alternative für Deutschland	1	organisation	alternative fuer deutschland	social-democracy	yes	Alternativa para Alemania	Alternative für Deutschland	Alternative für Deutschland	Alternativa para a Alemanha	Alternative für Deutschland	Альтернатива для Германии
+1653	Althusserian	1	term	al too sair ee an	transcript-review	yes	althusseriano	althussérien	althusserisch	althusseriano	althusseriano	альтюссерианец
 1242	Amazon	1	organisation	am uh zon	1929-crash	yes	Amazon	Amazon	Amazon	Amazon	Amazon	Амазон
 825	Anatoly Lunacharsky	1	person	an a toe lee loo na char skee	shostakovich	yes	Anatoli Lunacharski	Anatoli Lounatcharski	Anatoli Lunatscharski	Anatoly Lunacharsky	Anatoly Lunacharsky	Анатолий Луначарский
 38	Anders Fogh Rasmussen	1	person	ahnders foh rahmuhsen	multipolarity	yes	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Anders Fogh Rasmussen	Андерс Фог Расмуссен
@@ -49,11 +51,14 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 366	Aristarchus of Samos	1	person	air is tar kus of say mos	cosmology	yes	Aristarco de Samos	Aristarque de Samos	Aristarch von Samos	Aristarco de Samos	Aristarco di Samo	Аристарх Самосский
 1271	Aristophanes	1	person	airisstoffuhneez	art	yes	Aristófanes	Aristophane	Aristophanes	Aristófanes	Aristofane	Аристофан
 1256	Aristotle	1	person	aristotul	art	yes	Aristóteles	Aristote	Aristoteles	Aristóteles	Aristotele	Аристотель
+1651	Arnold Ruge	1	person	ar nold roo guh	transcript-review	yes	Arnold Ruge	Arnold Ruge	Arnold Ruge	Arnold Ruge	Arnold Ruge	Арнольд Руге
 1164	Arso Jovanovic	1	person	arsoh yovahnohvich	yugoslavia	yes	Arso Jovanović	Arso Jovanović	Arso Jovanović	Arso Jovanović	Arso Jovanović	Арсо Йованович
 827	Arthur Lourié	1	person	ar thur loo ree ay	shostakovich	yes	Arthur Lourié	Arthur Lourié	Arthur Lourié	Arthur Lourié	Arthur Lourié	Артур Лурье
 351	Asad Kashmir	1	place	ahsahd kashmeer	build-the-rci	yes	Cachemira de Asad	Cachemire sous contrôle pakistanais	Asad-Kaschmir	Asad Kashmir	Asad Kashmir	Азад Кашмир
+1655	Asiatic mode of production	1	term	ay zhee at ik mode of pro duk shun	transcript-review	yes	modo de producción asiático	mode de production asiatique	asiatische Produktionsweise	modo de produção asiático	modo di produzione asiatico	азиатский способ производства
 771	Assad	1	person	ahsahd	rojava	yes	Assad	Assad	Assad	Assad	Assad	Асад
 784	Assad regime	1	organisation	ahsahd rehzheem	rojava	yes	régimen de Assad	régime d'Assad	Assad-Regime	regime de Assad	regime di Assad	режим Асада
+1660	August Bebel	1	person	ow goost bay bel, bay bel	transcript-review	yes	August Bebel	August Bebel	August Bebel	August Bebel	August Bebel	Август Бебель
 520	Austrian School	1	organisation	aw stree an skool	economics	yes	Escuela Austriaca	école autrichienne	Österreichische Schule	Escola Austríaca	scuola austriaca	австрийская школа
 5	Autonomous University of Barcelona	1	organisation		multipolarity	yes	Universidad Autónoma de Barcelona	Université autonome de Barcelone	Autonome Universität Barcelona	Universidade Autônoma de Barcelona	Università Autonoma di Barcellona	Автономный университет Барселоны
 1023	BBC Radio 3	1	organisation	b.b.c. radio three	shostakovich	yes	BBC Radio 3	BBC Radio 3	BBC Radio 3	BBC Radio 3	BBC Radio 3	Би-би-си Радио 3
@@ -75,7 +80,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1039	Bernie Sanders	1	person	bernie sanders	social-democracy	yes	Bernie Sanders	Bernie Sanders	Bernie Sanders	Bernie Sanders	Bernie Sanders	Берни Сандерс
 1122	Biennio Rosso	1	event	beeenyoh rossoh	yugoslavia	yes	Bienio Rojo	Biennio Rosso	Biennio Rosso	Bienio Rosso	Biennio Rosso	Красное двухлетие
 762	Bill Clinton	1	person	bil klin ton	morality	yes	Bill Clinton	Bill Clinton	Bill Clinton	Bill Clinton	Bill Clinton	Билл Клинтон
-378	Bishop Berkeley	1	person	bish op burk lee	cosmology	yes	Obispo Berkeley	évêque Berkeley	Bischof Berkeley	Bispo Berkeley	vescovo Berkeley	епископ Беркли
+378	Bishop Berkeley	1	person	bish op burk lee, bish op bark lee	cosmology	yes	Obispo Berkeley	évêque Berkeley	Bischof Berkeley	Bispo Berkeley	vescovo Berkeley	епископ Беркли
 539	Black Hundreds	1	organisation	blak hundrids	fascism	yes	Centurias Negras	Centuries noires	Schwarze Hundertschaften	Centúrias Negras	Centurie nere	Чёрная сотня
 752	Black Lives Matter	1	organisation	blak lyvz mat er	morality	yes	Black Lives Matter	Black Lives Matter	Black Lives Matter	Black Lives Matter	Black Lives Matter	Black Lives Matter
 702	Blanquists	1	organisation	blahnkeests	marx	yes	blanquistas	blanquistes	Blanquisten	blanquistas	blanquisti	бланкисты
@@ -123,6 +128,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1612	Caesar	1	person	seezur	progress	yes	César	César	Cäsar	César	Cesare	Цезарь
 303	Capital	1	publication	kapihtal	build-the-rci	yes	El Capital	Le Capital	Das Kapital	O Capital	Il Capitale	Капитал
 1431	Caracazo	1	event	kahrahkahso	chavez	yes	Caracazo	Caracazo	Caracazo	Caracazo	Caracazo	Каракасо
+1663	Carl von Clausewitz	1	person	karl fon klow zuh vits, klow zuh vits	transcript-review	yes	Carl von Clausewitz	Carl von Clausewitz	Carl von Clausewitz	Carl von Clausewitz	Carl von Clausewitz	Карл фон Клаузевиц
 1437	Carlos Andrés Pérez	1	person	karlohs andrehs pehrez	chavez	yes	Carlos Andrés Pérez	Carlos Andrés Pérez	Carlos Andrés Pérez	Carlos Andrés Pérez	Carlos Andrés Pérez	Карлос Андрес Перес
 435	Carlos Méndez	1	person	karlohs mendez	cuba	yes	Carlos Méndez	Carlos Méndez	Carlos Méndez	Carlos Méndez	Carlos Méndez	Карлос Мендес
 1460	Carmona	1	person	karmohnah	chavez	yes	Carmona	Carmona	Carmona	Carmona	Carmona	Кармона
@@ -138,7 +144,9 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 701	Charles Fourier	1	person	sharl fooryay	marx	yes	Charles Fourier	Charles Fourier	Charles Fourier	Charles Fourier	Charles Fourier	Шарль Фурье
 707	Chartists	1	organisation	chahrtists	marx	yes	cartistas	chartistes	Chartisten	cartistas	cartisti	чартисты
 463	Che	1	person	che	cuba	yes	Che	Che	Che	Che	Che	Че
+1666	Che Guevara	1	person	chay geh vah rah	transcript-review	yes	Che Guevara	Che Guevara	Che Guevara	Che Guevara	Che Guevara	Че Гевара
 1338	Cheremnykh	1	person	cheremnikh	art	yes	Cheremnykh	Tcheremnykh	Tscheremnych	Cheremnykh	Cheremnykh	Черемных
+1654	Chetham's Library	1	proper	chee tams lie brer ee	transcript-review	yes	Biblioteca de Chetham	bibliothèque de Chetham	Chetham's Library	Biblioteca de Chetham	biblioteca di Chetham	библиотека Четэма
 1166	Chetniks	1	organisation	chetniks	yugoslavia	yes	chetniks	tchetniks	Tschetniks	chetniks	cetnici	четники
 1479	Chevron	1	organisation	shevron	chavez	yes	Chevron	Chevron	Chevron	Chevron	Chevron	Шеврон
 635	Chinese Communist Party	1	organisation	chinese communist party	mao	yes	Partido Comunista de China	Parti communiste chinois	Kommunistische Partei Chinas	Partido Comunista da China	Partito Comunista Cinese	Коммунистическая партия Китая
@@ -149,7 +157,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1464	Citgo	1	organisation	sitgoh	chavez	yes	Citgo	Citgo	Citgo	Citgo	Citgo	Ситго
 188	Civil War	1	event		american-revolution	yes	Guerra Civil	guerre civile	Bürgerkrieg	Guerra Civil	guerra civile	Гражданская война
 1172	Claudin	1	person	klawdeen	yugoslavia	yes	Claudín	Claudin	Claudin	Claudín	Claudin	Клаудин
-1112	Cominform	1	organisation	kominform	yugoslavia	yes	Cominform	Kominform	Kominform	Cominform	Cominform	Коминформ
+1112	Cominform	1	organisation	kominform, kom in form	yugoslavia	yes	Cominform	Kominform	Kominform	Cominform	Cominform	Коминформ
 629	Comintern	1	organisation	kominturn	lenin-and-trotsky	yes	Comintern	Komintern	Komintern	Comintern	Comintern	Коминтерн
 1285	Commedie Humaine	1	publication	kohmaydee oomen	art	yes	Comedia Humana	Comédie humaine	Comédie humaine	Comédia Humana	Commedia umana	Человеческая комедия
 1064	Communist Bookshop	1	organisation		social-democracy	yes	Librería Comunista	Librairie communiste	Kommunistischer Buchladen	Livraria Comunista	Libreria comunista	Коммунистический книжный магазин
@@ -163,6 +171,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 395	Copernicus	1	person	kohpurnikus	cosmology	yes	Copérnico	Copernic	Kopernikus	Copérnico	Copernico	Коперник
 274	Corbyn	1	person	korbin	build-the-rci	yes	Corbyn	Corbyn	Corbyn	Corbyn	Corbyn	Корбин
 46	Covert Regime Change	1	publication		multipolarity	yes	cambio de régimen encubierto	changement de régime clandestin	verdeckter Regimewechsel	mudança de regime encoberta	cambiamento di regime clandestino	скрытая смена режима
+1218	Creditanstalt	1	organisation	kredit anstalt	1929-crash	yes	Creditanstalt	Creditanstalt	Creditanstalt	Creditanstalt	Creditanstalt	Кредитанштальт
 512	Crusoe	1	person	kroozoh	economics	yes	Crusoe	Crusoé	Crusoe	Crusoé	Crusoe	Крузо
 361	DESI	1	organisation	dee see	cosmology	yes	DESI	DESI	DESI	DESI	DESI	DESI
 35	DPI	1	publication	D.P.I.	multipolarity	yes	IPD	DPI	DPI	DPI	DPI	ДПИ
@@ -186,6 +195,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 949	Die Walkure	1	publication	dee valkyrie	shostakovich	yes	La valquiria	La Walkyrie	Die Walküre	Die Walküre	La Valchiria	Валькирия
 803	Dimitri Shostakovich	1	person	shostakovich	shostakovich	yes	Dmitri Shostakóvich	Dmitri Chostakovitch	Dmitri Schostakowitsch	Dmitri Shostakovich	Dmitri Shostakovich	Дмитрий Шостакович
 1121	Dimitrije Tucovič	1	person	deemeetreeyeh tootsovitch	yugoslavia	yes	Dimitrije Tucović	Dimitrije Tucović	Dimitrije Tucović	Dimitrije Tucović	Dimitrije Tucović	Димитрие Туцович
+1658	Djido	1	person	jee doh	transcript-review	yes	Djido	Djido	Djido	Djido	Djido	Джидо
 1196	Djilas	1	person	jeelahs	yugoslavia	yes	Djilas	Djilas	Djilas	Djilas	Đilas	Джилас
 1157	Djlas	1	person	jeelas	yugoslavia	yes	Djlas	Djilas	Djilas	Djlas	Đilas	Джилас
 1342	Dmitri Furmanov	1	person	dmitree foor manoff	art	yes	Dmitri Furmanov	Dmitri Fourmanov	Dmitri Furmanow	Dmitri Furmanov	Dmitri Furmanov	Дмитрий Фурманов
@@ -207,7 +217,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 963	Eleventh Symphony	1	publication		shostakovich	yes	Undécima Sinfonía	Onzième symphonie	Elfte Sinfonie	Décima Primeira Sinfonia	Undicesima sinfonia	Одиннадцатая симфония
 959	Elmira Nazirova	1	person	elmira nazirova	shostakovich	yes	Elmira Nazirova	Elmira Nazirova	Elmira Nazirova	Elmira Nazirova	Elmira Nazirova	Эльмира Назирова
 595	Emancipation of Labour Group	1	organisation	emancipation of labour group	lenin-and-trotsky	yes	Grupo de Emancipación del Trabajo	Groupe Émancipation du travail	Gruppe Befreiung der Arbeit	Grupo Emancipação do Trabalho	Gruppo per l'emancipazione del lavoro	группа «Освобождение труда»
-180	Engels	1	person	engulz	1926-strike	yes	Engels	Engels	Engels	Engels	Engels	Энгельс
+180	Engels	1	person	engulz, eng els, ing gals	1926-strike	yes	Engels	Engels	Engels	Engels	Engels	Энгельс
 430	Envioscuba.com	1	organisation	enveeohskoobah dot com	cuba	yes	Envioscuba.com	Envioscuba.com	Envioscuba.com	Envioscuba.com	Envioscuba.com	Envioscuba.com
 729	Epstein	1	person	eppstein	morality	yes	Epstein	Epstein	Epstein	Epstein	Epstein	Эпштейн
 795	Erdogan	1	person	airdohwan	rojava	yes	Erdogan	Erdogan	Erdoğan	Erdogan	Erdoğan	Эрдоган
@@ -244,7 +254,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 706	Frederick Engels	1	person	freedrik engels	marx	yes	Federico Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Фридрих Энгельс
 540	Freikorps	1	organisation	frykorps	fascism	yes	Freikorps	Freikorps	Freikorps	Freikorps	Freikorps	фрайкор
 372	Friedmann	1	person	freedman	cosmology	yes	Friedmann	Friedmann	Friedmann	Friedmann	Friedmann	Фридман
-476	Friedrich Engels	1	person	freedrik engels	economics	yes	Friedrich Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Фридрих Энгельс
+476	Friedrich Engels	1	person	freedrik engels, eng els, ing gals	economics	yes	Friedrich Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Friedrich Engels	Фридрих Энгельс
 473	Friedrich Hayek	1	person	freedrik hyeek	economics	yes	Friedrich Hayek	Friedrich Hayek	Friedrich Hayek	Friedrich Hayek	Friedrich Hayek	Фридрих Хайек
 951	From Jewish Folk Poetry	1	publication		shostakovich	yes	De la poesía popular judía	De la poésie populaire juive	Aus der jüdischen Volkspoesie	Da Poesia Folclórica Judaica	Dalla poesia popolare ebraica	Из еврейской народной поэзии
 525	Front National	1	organisation	fruhn nahsyohnahl	fascism	yes	Frente Nacional	Front national	Front National	Frente Nacional	Fronte Nazionale	Национальный фронт
@@ -257,6 +267,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1118	Gavrilo Princip	1	person	gavreeloh printseep	yugoslavia	yes	Gavrilo Princip	Gavrilo Princip	Gavrilo Princip	Gavrilo Princip	Gavrilo Princip	Гаврило Принцип
 738	Gemini	1	organisation	jem in eye	morality	yes	Gemini	Gemini	Gemini	Gemini	Gemini	Gemini
 124	General Council	1	organisation	jenuhral kounsul	1926-strike	yes	Consejo General	Conseil général	Generalrat	Conselho Geral	Consiglio generale	Генеральный совет
+1643	George Berkeley	1	person	george burk lee, george bark lee	transcript-review	yes	George Berkeley	George Berkeley	George Berkeley	George Berkeley	George Berkeley	Джордж Беркли
 753	George Floyd	1	person	jorj floyd	morality	yes	George Floyd	George Floyd	George Floyd	George Floyd	George Floyd	Джордж Флойд
 357	George Lemaitre	1	person	luh met	cosmology	yes	Georges Lemaître	Georges Lemaître	Georges Lemaître	Georges Lemaître	Georges Lemaître	Жорж Леметр
 1232	George Magnus	1	person	jorge mag nus	1929-crash	yes	George Magnus	George Magnus	George Magnus	George Magnus	George Magnus	Джордж Магнус
@@ -268,6 +279,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1615	German Ideology	1	publication	jurman ideoluhjee	progress	yes	Ideología Alemana	Idéologie allemande	Deutsche Ideologie	Ideologia Alemã	Ideologia tedesca	Немецкая идеология
 1597	Gibbon	1	person	gibuhn	progress	yes	Gibbon	Gibbon	Gibbon	Gibbon	Gibbon	Гиббон
 758	Gilgit-Baltistan	1	place	gil git bal ti stan	morality	yes	Gilgit-Baltistán	Gilgit-Baltistan	Gilgit-Baltistan	Gilgit-Baltistão	Gilgit-Baltistan	Гилгит-Балтистан
+1644	Giordano Bruno	1	person	jor dah no broo no	transcript-review	yes	Giordano Bruno	Giordano Bruno	Giordano Bruno	Giordano Bruno	Giordano Bruno	Джордано Бруно
 828	Glazunov	1	person	gla zoo nof	shostakovich	yes	Glazunov	Glazounov	Glasunow	Glazunov	Glazunov	Глазунов
 48	Global Environmental Change	1	publication		multipolarity	yes	cambio ambiental global	changement environnemental global	Globaler Umweltwandel	Mudança Ambiental Global	Global Environmental Change	глобальные изменения окружающей среды
 1636	Gobekli Tepe	1	place	go beck lee teh peh	progress	yes	Göbekli Tepe	Göbekli Tepe	Göbekli Tepe	Göbekli Tepe	Göbekli Tepe	Гёбекли-Тепе
@@ -290,12 +302,14 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1313	Gumilyov	1	person	goomilyov	art	yes	Gumiliov	Goumiliov	Gumiljow	Gumilyov	Gumilyov	Гумилёв
 1048	Gustavo Petro	1	person	goostahvoh pehtroh	social-democracy	yes	Gustavo Petro	Gustavo Petro	Gustavo Petro	Gustavo Petro	Gustavo Petro	Густаво Петро
 428	Hapag-Lloyd	1	organisation	hahpahg loid	cuba	yes	Hapag-Lloyd	Hapag-Lloyd	Hapag-Lloyd	Hapag-Lloyd	Hapag-Lloyd	Hapag-Lloyd
+1662	Harold Wilson	1	person	ha rold wil sun	transcript-review	yes	Harold Wilson	Harold Wilson	Harold Wilson	Harold Wilson	Harold Wilson	Гарольд Вильсон
 1031	Haydn	1	person	haydn	shostakovich	yes	Haydn	Haydn	Haydn	Haydn	Haydn	Гайдн
 521	Hayek	1	person	hye ek	economics	yes	Hayek	Hayek	Hayek	Hayek	Hayek	Хайек
 668	Heath	1	person	heeth	mao	yes	Heath	Heath	Heath	Heath	Heath	Хит
 1160	Hebrang	1	person	hebrang	yugoslavia	yes	Hebrang	Hebrang	Hebrang	Hebrang	Hebrang	Хебранг
 477	Hegel	1	person	haygel	economics	yes	Hegel	Hegel	Hegel	Hegel	Hegel	Гегель
 431	Hegseth	1	person	hegseth	cuba	yes	Hegseth	Hegseth	Hegseth	Hegseth	Hegseth	Хегсет
+1648	Heinrich Bruning	1	person	hine rikh broo ning, broo ning	transcript-review	yes	Heinrich Brüning	Heinrich Brüning	Heinrich Brüning	Heinrich Brüning	Heinrich Brüning	Генрих Брюнинг
 682	Heinrich Marx	1	person	hinerik marks	marx	yes	Heinrich Marx	Heinrich Marx	Heinrich Marx	Heinrich Marx	Heinrich Marx	Генрих Маркс
 1589	Helvétius	1	person	helveeshus	enlightenment	yes	Helvétius	Helvétius	Helvétius	Helvétius	Helvétius	Гельвеций
 700	Henri de Saint-Simon	1	person	onree duh san simon	marx	yes	Henri de Saint-Simon	Henri de Saint-Simon	Henri de Saint-Simon	Henri de Saint-Simon	Henri de Saint-Simon	Анри де Сен-Симон
@@ -303,6 +317,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 155	Herbert Samuel	1	person	hur bert sam yoo el	1926-strike	yes	Herbert Samuel	Herbert Samuel	Herbert Samuel	Herbert Samuel	Herbert Samuel	Герберт Сэмюэл
 47	Hickel	1	person		multipolarity	yes	Hickel	Hickel	Hickel	Hickel	Hickel	Хикель
 168	Hicks	1	person	hiks	1926-strike	yes	Hicks	Hicks	Hicks	Hicks	Hicks	Хикс
+1640	Hieronymus Bosch	1	person	hy ron i mus bosh, hee ron ee mus bosh	transcript-review	yes	El Bosco	Jérôme Bosch	Hieronymus Bosch	Hieronymus Bosch	Hieronymus Bosch	Иероним Босх
 861	Hindemith	1	person	hin deh mit	shostakovich	yes	Hindemith	Hindemith	Hindemith	Hindemith	Hindemith	Хиндемит
 530	Hitler	1	person	hitler	fascism	yes	Hitler	Hitler	Hitler	Hitler	Hitler	Гитлер
 945	Hitler-Stalin Pact	1	event		shostakovich	yes	Pacto Hitler-Stalin	pacte Hitler-Staline	Hitler-Stalin-Pakt	Pacto Hitler-Stalin	patto Hitler-Stalin	пакт Гитлера-Сталина
@@ -329,9 +344,10 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 286	International Centre	1	organisation	international center	build-the-rci	yes	Centro Internacional	Centre international	Internationales Zentrum	Centro Internacional	Centro Internazionale	Международный центр
 1139	International Red Guard	1	organisation	internashuhnal red gard	yugoslavia	yes	Guardia Roja Internacional	Garde rouge internationale	Internationale Rote Garde	Guarda Vermelha Internacional	Guardia Rossa Internazionale	Интернациональная красная гвардия
 965	Irina Shostakovich	1	person	ireena shostakovich	shostakovich	yes	Irina Shostakóvich	Irina Chostakovitch	Irina Schostakowitsch	Irina Shostakovich	Irina Shostakovich	Ирина Шостакович
+1639	Iroquois	1	proper	ir uh kwoy, ir o kwah	transcript-review	yes	iroqueses	Iroquois	Irokesen	iroqueses	irochesi	ирокезы
 1215	Irving Fisher	1	person	erving fisher	1929-crash	yes	Irving Fisher	Irving Fisher	Irving Fisher	Irving Fisher	Irving Fisher	Ирвинг Фишер
 1321	Isaac Brodsky	1	person	eye zak brodskee	art	yes	Isaac Brodsky	Isaac Brodsky	Isaak Brodski	Isaac Brodsky	Isaac Brodsky	Исаак Бродский
-894	Isaak Babel	1	person	isaak babel	shostakovich	yes	Isaak Babel	Isaac Babel	Isaak Babel	Isaac Babel	Isaak Babel	Исаак Бабель
+894	Isaak Babel	1	person	isaak babel, ee sahk bah bel, bah bel	shostakovich	yes	Isaak Babel	Isaac Babel	Isaak Babel	Isaac Babel	Isaak Babel	Исаак Бабель
 1052	Ivan Duque	1	person	eevahn dookay	social-democracy	yes	Iván Duque	Iván Duque	Iván Duque	Ivan Duque	Iván Duque	Иван Дуке
 1304	Ivan Morozov	1	person	ee vahn mo ro zov	art	yes	Iván Morózov	Ivan Morozov	Iwan Morosow	Ivan Morozov	Ivan Morozov	Иван Морозов
 1085	J.D. Vance	1	person	jay dee vans	world-perspectives	yes	J.D. Vance	J.D. Vance	J.D. Vance	J.D. Vance	J.D. Vance	Джей Ди Вэнс
@@ -339,6 +355,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 733	Jack Lang	1	person	jak lang	morality	yes	Jack Lang	Jack Lang	Jack Lang	Jack Lang	Jack Lang	Джек Лэнг
 178	Jack Tanner	1	person	jak taner	1926-strike	yes	Jack Tanner	Jack Tanner	Jack Tanner	Jack Tanner	Jack Tanner	Джек Таннер
 42	James A. Lucas	1	person		multipolarity	yes	James A. Lucas	James A. Lucas	James A. Lucas	James A. Lucas	James A. Lucas	Джеймс А. Лукас
+1661	James Callaghan	1	person	james kal a han	transcript-review	yes	James Callaghan	James Callaghan	James Callaghan	James Callaghan	James Callaghan	Джеймс Каллаган
 647	James Pinckney Harrison	1	person	james pinckney harrison	mao	yes	James Pinckney Harrison	James Pinckney Harrison	James Pinckney Harrison	James Pinckney Harrison	James Pinckney Harrison	Джеймс Пинкни Харрисон
 359	James Webb Space Telescope	1	organisation	james web space telescope	cosmology	yes	Telescopio espacial James Webb	télescope spatial James-Webb	James-Webb-Weltraumteleskop	Telescópio Espacial James Webb	telescopio spaziale James Webb	космический телескоп Джеймса Уэбба
 516	Jean Baptiste Say	1	person	zhahn bah teest say	economics	yes	Jean-Baptiste Say	Jean-Baptiste Say	Jean-Baptiste Say	Jean-Baptiste Say	Jean-Baptiste Say	Жан Батист Сэй
@@ -348,6 +365,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 746	Jeremy Bentham	1	person	jer eh mee ben tham	morality	yes	Jeremy Bentham	Jeremy Bentham	Jeremy Bentham	Jeremy Bentham	Jeremy Bentham	Иеремия Бентам
 257	Jeremy Corbyn	1	person	jeremy korbin	build-the-rci	yes	Jeremy Corbyn	Jeremy Corbyn	Jeremy Corbyn	Jeremy Corbyn	Jeremy Corbyn	Джереми Корбин
 1047	Joe Biden	1	person	joe biden	social-democracy	yes	Joe Biden	Joe Biden	Joe Biden	Joe Biden	Joe Biden	Джо Байден
+1645	Johannes Kepler	1	person	yo hah nes kep ler, kep ler	transcript-review	yes	Johannes Kepler	Johannes Kepler	Johannes Kepler	Johannes Kepler	Johannes Kepler	Иоганн Кеплер
 212	John Brown	1	person	jon brown	american-revolution	yes	John Brown	John Brown	John Brown	John Brown	John Brown	Джон Браун
 1225	John Galbraith	1	person	galbrath	1929-crash	yes	John Galbraith	John Galbraith	John Galbraith	John Galbraith	John Galbraith	Джон Гэлбрейт
 1375	John Lennon	1	person	jon lenuhn	art	yes	John Lennon	John Lennon	John Lennon	John Lennon	John Lennon	Джон Леннон
@@ -364,7 +382,6 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 549	Jérôme Métellus	1	person	zhehrome maytelluss	france-1936	yes	Jérôme Métellus	Jérôme Métellus	Jérôme Métellus	Jérôme Métellus	Jérôme Métellus	Жером Метеллюс
 811	KGB	1	organisation	K.G.B.	shostakovich	yes	KGB	KGB	KGB	KGB	KGB	КГБ
 641	KMT	1	organisation	K.M.T.	mao	yes	KMT	KMT	KMT	KMT	KMT	Гоминьдан
-1218	KREDIT ANSTALL	1	organisation	kredit anstalt	1929-crash	yes	KREDIT ANSTALL	KREDIT ANSTALL	KREDITANSTALT	KREDIT ANSTALL	KREDIT ANSTALL	КРЕДИТАНШТАЛЬТ
 1274	Kabale und Liebe	1	publication	kahbahluh unt leebuh	art	yes	Kabale und Liebe	Kabale und Liebe	Kabale und Liebe	Kabale und Liebe	Kabale und Liebe	Коварство и любовь
 956	Kaganovich	1	person	kaganovich	shostakovich	yes	Kaganovich	Kaganovitch	Kaganowitsch	Kaganovich	Kaganovich	Каганович
 589	Kamenev	1	person	kamenev	lenin-and-trotsky	yes	Kamenev	Kamenev	Kamenew	Kamenev	Kamenev	Каменев
@@ -396,6 +413,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1175	Kuusinen	1	person	koo si nen	yugoslavia	yes	Kuusinen	Kuusinen	Kuusinen	Kuusinen	Kuusinen	Куусинен
 910	Kuybishev	1	place	kooybishev	shostakovich	yes	Kúibyshev	Kouïbychev	Kuibyschew	Kuybyshev	Kuybyshev	Куйбышев
 1320	Kuzma Petrov-Vodkin	1	person	koozmah petrov vodkin	art	yes	Kuzmá Petrov-Vodkin	Kouzma Petrov-Vodkine	Kusma Petrow-Wodkin	Kuzma Petrov-Vodkin	Kuzma Petrov-Vodkin	Кузьма Петров-Водкин
+1665	Kwame Nkrumah	1	person	kwah may en kroo mah	transcript-review	yes	Kwame Nkrumah	Kwame Nkrumah	Kwame Nkrumah	Kwame Nkrumah	Kwame Nkrumah	Кваме Нкрума
 1346	L'Art Proletarien	1	publication	lar prohletairyan	art	yes	L'Art Proletarien	L'Art Prolétarien	L'Art Prolétarien	L'Art Proletarien	L'Art Proletarien	L'Art Proletarien
 1347	L'Effort Libre	1	publication	lefor leebr	art	yes	L'Effort Libre	L'Effort Libre	L'Effort Libre	L'Effort Libre	L'Effort Libre	L'Effort Libre
 1312	L'Entente	1	organisation	lahntahnt	art	yes	L'Entente	L'Entente	L'Entente	L'Entente	L'Entente	L'Entente
@@ -415,7 +433,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1269	Leibnitz	1	person	lipenits, lypenits	art	yes	Leibniz	Leibniz	Leibniz	Leibniz	Leibniz	Лейбниц
 1569	Leibniz	1	person	libe nits	enlightenment	yes	Leibniz	Leibniz	Leibniz	Leibniz	Leibniz	Лейбниц
 374	Lemaitre	1	person	luh met ruh	cosmology	yes	Lemaître	Lemaître	Lemaître	Lemaître	Lemaître	Леметр
-2	Lenin	1	person		multipolarity	yes	Lenin	Lénine	Lenin	Lênin	Lenin	Ленин
+2	Lenin	1	person	len in, lyen in	multipolarity	yes	Lenin	Lénine	Lenin	Lênin	Lenin	Ленин
 1	Leon Trotsky	1	person	lee on trot skee	multipolarity	yes	León Trotski	Léon Trotski	Leo Trotzki	Leon Trótski	Lev Trotskij	Лев Троцкий
 1410	Leonardos	1	person	leeohnahrdohs	art	yes	Leonardo	Léonard	Leonardos	Leonardos	Leonardo	Леонардо
 731	Les Liaisons dangereuses	1	publication	lay lee ay zohn dahn zhuh rooz	morality	yes	Las amistades peligrosas	Les Liaisons dangereuses	Gefährliche Liebschaften	As Ligações Perigosas	Le relazioni pericolose	Опасные связи
@@ -428,6 +446,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1248	Liz Truss	1	person	liz truss	1929-crash	yes	Liz Truss	Liz Truss	Liz Truss	Liz Truss	Liz Truss	Лиз Трасс
 1484	Locke	1	person	lok	enlightenment	yes	Locke	Locke	Locke	Locke	Locke	Локк
 983	Lorca	1	person	lorkah	shostakovich	yes	Lorca	Lorca	Lorca	Lorca	Lorca	Лорка
+1652	Louis Althusser	1	person	loo ee al too sair	transcript-review	yes	Louis Althusser	Louis Althusser	Louis Althusser	Louis Althusser	Louis Althusser	Луи Альтюссер
 710	Louis Philippe	1	person	looee filipe	marx	yes	Luis Felipe	Louis-Philippe	Louis Philippe	Luís Filipe	Luigi Filippo	Луи Филипп
 114	Lucas	1	person	lookus	multipolarity	yes	Lucas	Lucas	Lucas	Lucas	Lucas	Лукас
 695	Ludwig Feuerbach	1	person	loodvig foyerbahk	marx	yes	Ludwig Feuerbach	Ludwig Feuerbach	Ludwig Feuerbach	Ludwig Feuerbach	Ludwig Feuerbach	Людвиг Фейербах
@@ -483,7 +502,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 596	Mensheviks	1	organisation	mensheviks	lenin-and-trotsky	yes	mencheviques	mencheviks	Menschewiki	mencheviques	menscevichi	меньшевики
 1088	Merz	1	person	mairts	world-perspectives	yes	Merz	Merz	Merz	Merz	Merz	Мерц
 1209	Meta	1	organisation	mehtuh	1929-crash	yes	Meta	Meta	Meta	Meta	Meta	Мета
-1340	Meyerhold	1	person	myerhold	art	yes	Meyerhold	Meyerhold	Meyerhold	Meyerhold	Meyerhold	Мейерхольд
+1340	Meyerhold	1	person	myerhold, my er hold	art	yes	Meyerhold	Meyerhold	Meyerhold	Meyerhold	Meyerhold	Мейерхольд
 1556	Michel Foucault	1	person	meeshel fookoh	enlightenment	yes	Michel Foucault	Michel Foucault	Michel Foucault	Michel Foucault	Michel Foucault	Мишель Фуко
 1296	Michelangelo	1	person	my kel an je lo	art	yes	Miguel Ángel	Michel-Ange	Michelangelo	Michelangelo	Michelangelo	Микеланджело
 1210	Microsoft	1	organisation	mykrohsoft	1929-crash	yes	Microsoft	Microsoft	Microsoft	Microsoft	Microsoft	Майкрософт
@@ -493,7 +512,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1332	Mikhail Guerman	1	person	mihkail gairman	art	yes	Mijaíl Guerman	Mikhaïl Guerman	Michail German	Mikhail Guerman	Mikhail Guerman	Михаил Герман
 1132	Milan Gorkic	1	person	meelahn gorkeetch	yugoslavia	yes	Milan Gorkić	Milan Gorkić	Milan Gorkić	Milan Gorkić	Milan Gorkić	Милан Горкич
 404	Milne	1	person	miln	cosmology	yes	Milne	Milne	Milne	Milne	Milne	Милн
-1177	Milovan Djilas	1	person	mee loh vahn jee las	yugoslavia	yes	Milovan Djilas	Milovan Djilas	Milovan Djilas	Milovan Djilas	Milovan Đilas	Милован Джилас
+1177	Milovan Djilas	1	person	mee loh vahn jee las, jee las	yugoslavia	yes	Milovan Djilas	Milovan Djilas	Milovan Djilas	Milovan Djilas	Milovan Đilas	Милован Джилас
 1387	Milton	1	person	miltun	art	yes	Milton	Milton	Milton	Milton	Milton	Мильтон
 1227	Milton Friedman	1	person	freedman	1929-crash	yes	Milton Friedman	Milton Friedman	Milton Friedman	Milton Friedman	Milton Friedman	Милтон Фридман
 610	Milyukov	1	person	mil yoo kov	lenin-and-trotsky	yes	Miliukov	Milioukov	Miljukow	Milyukov	Milyukov	Милюков
@@ -501,6 +520,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 261	Minneapolis	1	place	minneapolis	build-the-rci	yes	Mineápolis	Minneapolis	Minneapolis	Minneapolis	Minneapolis	Миннеаполис
 120	Minority Movement	1	organisation	mynority moovmuhnt	1926-strike	yes	Movimiento Minoritario	Mouvement minoritaire	Minderheitenbewegung	Movimento Minoritário	Movimento di minoranza	движение меньшинства
 423	Miriam Nicado	1	person	mihreeahm neekahdoh	cuba	yes	Miriam Nicado	Miriam Nicado	Miriam Nicado	Miriam Nicado	Miriam Nicado	Мириам Никадо
+1657	Miroslav Krleza	1	person	meer o slav kerr lay zha	transcript-review	yes	Miroslav Krleža	Miroslav Krleža	Miroslav Krleža	Miroslav Krleža	Miroslav Krleža	Мирослав Крлежа
 1463	Misión Milagro	1	concept	meesyon meelahgro	chavez	yes	Misión Milagro	Misión Milagro	Misión Milagro	Missão Milagre	Misión Milagro	Миссия Чудо
 1323	Mitrofan Grekov	1	person	meetrofan grekov	art	yes	Mitrofán Grekov	Mitrofan Grekov	Mitrofan Grekow	Mitrofan Grekov	Mitrofan Grekov	Митрофан Греков
 947	Molotov	1	person	molotov	shostakovich	yes	Mólotov	Molotov	Molotow	Molotov	Molotov	Молотов
@@ -531,6 +551,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 543	National Front	1	organisation	nashnal frunt	fascism	yes	Frente Nacional	Front national	Nationale Front	Frente Nacional	Fronte Nazionale	Национальный фронт
 1017	National Post	1	publication	national post	shostakovich	yes	National Post	National Post	National Post	National Post	National Post	National Post
 49	Nature Communications	1	publication		multipolarity	yes	Nature Communications	Nature Communications	Nature Communications	Nature Communications	Nature Communications	Нейчур Коммьюникейшнс
+1649	Nayib Bukele	1	person	nah yeeb boo keh leh, boo keh leh	transcript-review	yes	Nayib Bukele	Nayib Bukele	Nayib Bukele	Nayib Bukele	Nayib Bukele	Найиб Букеле
 1618	Neolithic Revolution	1	event	neeolithik revuhlootion	progress	yes	Revolución Neolítica	révolution néolithique	Neolithische Revolution	Revolução Neolítica	Rivoluzione neolitica	неолитическая революция
 1457	Netanyahu	1	person	neh tahnyahhoo	chavez	yes	Netanyahu	Netanyahou	Netanjahu	Netanyahu	Netanyahu	Нетаньяху
 1076	Neuquén	1	place	nehooken	world-perspectives	yes	Neuquén	Neuquén	Neuquén	Neuquén	Neuquén	Неукен
@@ -589,7 +610,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1201	Purisha Georgevic	1	person	pooreeshah jorgehvich	yugoslavia	yes	Purisha Georgević	Purisha Georgević	Puriša Đorđević	Purisha Georgevic	Puriša Đorđević	Пуриша Джорджевич
 22	Putin	1	person	pootin	multipolarity	yes	Putin	Poutine	Putin	Putin	Putin	Путин
 1446	Pérez	1	person	pehrehs	chavez	yes	Pérez	Pérez	Pérez	Pérez	Pérez	Перес
-557	Pétain	1	person	paytan	france-1936	yes	Pétain	Pétain	Pétain	Pétain	Pétain	Петен
+557	Pétain	1	person	paytan, pay tan	france-1936	yes	Pétain	Pétain	Pétain	Pétain	Pétain	Петен
 355	Quebec	1	place	kwibek	build-the-rci	yes	Quebec	Québec	Québec	Quebec	Québec	Квебек
 873	RAPM	1	organisation	R.A.P.M.	shostakovich	yes	RAPM	RAPM	RAPM	RAPM	RAPM	РАПМ
 874	RAPP	1	organisation	R.A.P.P.	shostakovich	yes	RAPP	RAPP	RAPP	RAPP	RAPP	РАПП
@@ -605,6 +626,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 433	Raúl Rodríguez Castro	1	person	rahool rohdreegez kahstroh	cuba	yes	Raúl Rodríguez Castro	Raúl Rodríguez Castro	Raúl Rodríguez Castro	Raúl Rodríguez Castro	Raúl Rodríguez Castro	Рауль Родригес Кастро
 189	Reconstruction	1	event		american-revolution	yes	Reconstrucción	Reconstruction	Rekonstruktion	Reconstrução	Ricostruzione	Реконструкция
 649	Red Army	1	organisation	red army	mao	yes	Ejército Rojo	Armée rouge	Rote Armee	Exército Vermelho	Armata Rossa	Красная армия
+1638	Reed Smoot	1	person	reed smoot	transcript-review	yes	Reed Smoot	Reed Smoot	Reed Smoot	Reed Smoot	Reed Smoot	Рид Смут
 353	Reform	1	organisation	riform	build-the-rci	yes	Reforma	Reform	Reform	Reforma	Riforma	Реформа
 1043	Reform UK	1	organisation	reform you kay	social-democracy	yes	Reform UK	Reform UK	Reform UK	Reform UK	Reform UK	Reform UK
 265	Regina	1	place	rejina	build-the-rci	yes	Regina	Regina	Regina	Regina	Regina	Регина
@@ -620,6 +642,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 985	Rilke	1	person	rilkuh	shostakovich	yes	Rilke	Rilke	Rilke	Rilke	Rilke	Рильке
 523	Rob Sewell	1	person	rob sooel	fascism	yes	Rob Sewell	Rob Sewell	Rob Sewell	Rob Sewell	Rob Sewell	Роб Сьюэлл
 1241	Robert Armstrong	1	person	rah bert arm strong	1929-crash	yes	Robert Armstrong	Robert Armstrong	Robert Armstrong	Robert Armstrong	Robert Armstrong	Роберт Армстронг
+1650	Robert Owen	1	person	rob ert oh in	transcript-review	yes	Robert Owen	Robert Owen	Robert Owen	Robert Owen	Robert Owen	Роберт Оуэн
 737	Robespierre	1	person	roh bes pee air	morality	yes	Robespierre	Robespierre	Robespierre	Robespierre	Robespierre	Робеспьер
 511	Robinson Crusoe	1	person	robinson cruzo	economics	yes	Robinson Crusoe	Robinson Crusoé	Robinson Crusoe	Robinson Crusoé	Robinson Crusoe	Робинзон Крузо
 1295	Rodin	1	person	roh dan	art	yes	Rodin	Rodin	Rodin	Rodin	Rodin	Роден
@@ -638,7 +661,6 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1239	S&P 500	1	organisation	ess and pee five hundred	1929-crash	yes	S&P 500	S&P 500	S&P 500	S&P 500	S&P 500	S&P 500
 552	SFIO	1	organisation	S.F.I.O.	france-1936	yes	SFIO	SFIO	SFIO	SFIO	SFIO	СФИО
 1156	SKOJ	1	organisation	S.K.O.J.	yugoslavia	yes	SKOJ	SKOJ	SKOJ	SKOJ	SKOJ	СКОЮ
-1217	SMOOTH HAWLEY ACT	1	event	smoot hawley act	1929-crash	yes	Ley Smooth-Hawley	SMOOTH HAWLEY ACT	SMOOT-HAWLEY ACT	SMOOTH HAWLEY ACT	SMOOT-HAWLEY ACT	ЗАКОН СМУТА-ХОЛИ
 275	SWP	1	organisation	S.W.P.	build-the-rci	yes	SWP	SWP	SWP	SWP	SWP	СРП
 1635	Saito Kohei	1	person	sigh toe koh hay	progress	yes	Saito Kohei	Saito Kohei	Saitō Kōhei	Saito Kohei	Saito Kohei	Сайто Кохэй
 1013	Sakharov	1	person	sakharov	shostakovich	yes	Sájarov	Sakharov	Sacharow	Sakharov	Sakharov	Сахаров
@@ -664,6 +686,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1554	Silvia Federici	1	person	silveeah fehdehreechee	enlightenment	yes	Silvia Federici	Silvia Federici	Silvia Federici	Silvia Federici	Silvia Federici	Сильвия Федеричи
 1432	Simón Bolívar	1	person	seemon boleevar	chavez	yes	Simón Bolívar	Simón Bolívar	Simón Bolívar	Simón Bolívar	Simón Bolívar	Симон Боливар
 506	Smith	1	person	smith	economics	yes	Smith	Smith	Smith	Smith	Smith	Смит
+1217	Smoot-Hawley Act	1	event	smoot hawley act	1929-crash	yes	Ley Smoot-Hawley	loi Smoot-Hawley	Smoot-Hawley-Gesetz	Lei Smoot-Hawley	legge Smoot-Hawley	закон Смута-Хоули
 601	Social-Democracy	1	organisation	so shul de mok ra see	lenin-and-trotsky	yes	socialdemocracia	social-démocratie	Sozialdemokratie	social-democracia	socialdemocrazia	социал-демократия
 526	Socialist Appeal	1	publication	sohshuhlist uhpeel	fascism	yes	Socialist Appeal	Socialist Appeal	Socialist Appeal	Socialist Appeal	Socialist Appeal	Социалистический призыв
 608	Socialist Revolutionaries	1	organisation	so shuh list rev oh loo shun air eez	lenin-and-trotsky	yes	Socialistas Revolucionarios	socialistes-révolutionnaires	Sozialrevolutionäre	Socialistas Revolucionários	socialrivoluzionari	эсеры
@@ -707,6 +730,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 1262	The Economic and Philosophical Manuscripts of 1844	1	publication		art	yes	Los Manuscritos Económicos y Filosóficos de 1844	Manuscrits économico-philosophiques de 1844	Ökonomisch-philosophische Manuskripte aus dem Jahre 1844	Manuscritos Econômico-Filosóficos de 1844	Manoscritti economico-filosofici del 1844	Экономическо-философские рукописи 1844 года
 480	The Economist	1	publication	the economist	economics	yes	The Economist	The Economist	The Economist	The Economist	The Economist	The Economist
 1223	The Gapes of Wrath	1	publication	the grapes of wrath	1929-crash	yes	Las uvas de la ira	Les Raisins de la colère	Früchte des Zorns	As Vinhas da Ira	Furore	Гроздья гнева
+1667	The Internationale	1	proper	in ter na syo nahl	transcript-review	yes	La Internacional	l'Internationale	Die Internationale	A Internacional	L'Internazionale	Интернационал
 1060	The Militant	1	publication		social-democracy	yes	The Militant	The Militant	The Militant	The Militant	The Militant	Милитант
 434	The National	1	publication	the nashuhnal	cuba	yes	The National	The National	The National	The National	The National	The National
 1014	The New York Times	1	publication	the new york times	shostakovich	yes	The New York Times	The New York Times	The New York Times	The New York Times	The New York Times	The New York Times
@@ -766,6 +790,7 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 812	Volkov	1	person	volkov	shostakovich	yes	Volkov	Volkov	Wolkow	Volkov	Volkov	Волков
 1482	Voltaire	1	person	voltaire	enlightenment	yes	Voltaire	Voltaire	Voltaire	Voltaire	Voltaire	Вольтер
 1356	Vrubel	1	person	vroobel	art	yes	Vrúbel	Vroubel	Wrubel	Vrubel	Vrubel	Врубель
+1656	Vsevolod Meyerhold	1	person	vsev o lod my er hold	transcript-review	yes	Vsévolod Meyerhold	Vsevolod Meyerhold	Wsewolod Meyerhold	Vsevolod Meyerhold	Vsevolod Mejerchol'd	Всеволод Мейерхольд
 893	Vsevolod Meyerholt	1	person	vsevolod myerholt	shostakovich	yes	Vsevolod Meyerhold	Vsevolod Meyerhold	Wsewolod Meyerhold	Vsevolod Meyerhold	Vsevolod Meyerhold	Всеволод Мейерхольд
 1197	Vukmanovic	1	person	vukmahnohvich	yugoslavia	yes	Vukmanović	Vukmanović	Vukmanović	Vukmanović	Vukmanović	Вукманович
 209	W.E.B. DuBois	1	person	double you ee bee doo boys	american-revolution	yes	W.E.B. DuBois	W.E.B. Du Bois	W.E.B. Du Bois	W.E.B. Du Bois	W.E.B. Du Bois	У. Э. Б. Дюбуа
@@ -778,10 +803,12 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 514	Wealth of the Nation	1	publication	welth of the nayshun	economics	yes	Riqueza de la nación	Richesse de la nation	Wohlstand der Nation	Riqueza da Nação	Ricchezza della nazione	Богатство нации
 987	Webern	1	person	vaybern	shostakovich	yes	Webern	Webern	Webern	Webern	Webern	Веберн
 41	Weisbrot	1	person	vicebrot	multipolarity	yes	Weisbrot	Weisbrot	Weisbrot	Weisbrot	Weisbrot	Вайсброт
-1063	Wellred Books	1	organisation		social-democracy	yes	Wellred Books	Wellred Books	Wellred Books	Wellred Books	Wellred Books	Wellred Books
+1063	Wellred Books	1	organisation	wel red books	social-democracy	yes	Wellred Books	Wellred Books	Wellred Books	Wellred Books	Wellred Books	Wellred Books
 346	What is Marxism?	1	publication	what is marxism	build-the-rci	yes	¿Qué es el marxismo?	Qu'est-ce que le marxisme ?	Was ist Marxismus?	O que é o Marxismo?	Cos'è il marxismo?	Что такое марксизм?
 1396	White Guard	1	organisation	wyt gard	art	yes	Guardia Blanca	Garde blanche	Weiße Garde	Guarda Branca	Guardia Bianca	Белая гвардия
+1659	Wilhelm Liebknecht	1	person	vil helm leep knekht, leep knekht	transcript-review	yes	Wilhelm Liebknecht	Wilhelm Liebknecht	Wilhelm Liebknecht	Wilhelm Liebknecht	Wilhelm Liebknecht	Вильгельм Либкнехт
 718	Wilhelm Weitling	1	person	vilhelm vytling	marx	yes	Wilhelm Weitling	Wilhelm Weitling	Wilhelm Weitling	Wilhelm Weitling	Wilhelm Weitling	Вильгельм Вейтлинг
+1637	Willis Hawley	1	person	wil is haw lee	transcript-review	yes	Willis Hawley	Willis Hawley	Willis Hawley	Willis Hawley	Willis Hawley	Уиллис Хоули
 264	Winnipeg	1	place	winnipeg	build-the-rci	yes	Winnipeg	Winnipeg	Winnipeg	Winnipeg	Winnipeg	Виннипег
 1207	Woody Guthrie	1	person	woodee guhthree	1929-crash	yes	Woody Guthrie	Woody Guthrie	Woody Guthrie	Woody Guthrie	Woody Guthrie	Вуди Гатри
 823	Wordsworth	1	person	wordsworth	shostakovich	yes	Wordsworth	Wordsworth	Wordsworth	Wordsworth	Wordsworth	Вордсворт
@@ -801,9 +828,14 @@ row_id	term_en	priority	kind	sounds_like	source	verified	es	fr	de	pt	it	ru
 917	Zhdanov	1	person	zhdanov	shostakovich	yes	Zhdanov	Jdanov	Schdanow	Zhdanov	Zhdanov	Жданов
 590	Zinoviev	1	person	zinoviev	lenin-and-trotsky	yes	Zinóviev	Zinoviev	Sinowjew	Zinoviev	Zinoviev	Зиновьев
 1038	Zohran Mamdani	1	person	zohran mamdani	social-democracy	yes	Zohran Mamdani	Zohran Mamdani	Zohran Mamdani	Zohran Mamdani	Zohran Mamdani	Зохран Мамдани
+1641	cadre	1	term	kah der, kad ruh	transcript-review	yes	cuadro	cadre	Kader	quadro	quadro	кадр
+1642	cadres	1	term	kah derz, kad ruhz	transcript-review	yes	cuadros	cadres	Kader	quadros	quadri	кадры
 1466	chavista	1	concept	chahveestah	chavez	yes	chavista	chaviste	Chavist	chavista	chavista	чавист
+1646	ellipse	1	term	ee lips	transcript-review	yes	elipse	ellipse	Ellipse	elipse	ellissi	эллипс
+1664	general strike	1	term	jen er al strike	transcript-review	yes	huelga general	grève générale	Generalstreik	greve geral	sciopero generale	всеобщая забастовка
 1465	guarimba	1	concept	gwahreembah	chavez	yes	guarimba	guarimba	Guarimba	guarimba	guarimba	гуаримба
 284	marxist.com	1	publication	marxist dot com	build-the-rci	yes	marxist.com	marxist.com	marxist.com	marxist.com	marxist.com	marxist.com
+1668	purges	1	term	per jez	transcript-review	yes	purgas	purges	Säuberungen	expurgos	purghe	чистки
 774	schoolofcommunism.com	1	publication	school of comyoonism dot com	rojava	yes	schoolofcommunism.com	schoolofcommunism.com	schoolofcommunism.com	schoolofcommunism.com	schoolofcommunism.com	schoolofcommunism.com
 352	wami action committees	1	organisation	wahmee akshun kuhmiteez	build-the-rci	yes	comités de acción wami	comités d'action WAMI	WAMI-Aktionskomitees	comitês de ação wami	comitati d'azione WAMI	комитеты действия WAMI
-797	Öcalan	1	person	urjahlahn	rojava	yes	Öcalan	Öcalan	Öcalan	Öcalan	Öcalan	Оджалан
+797	Öcalan	1	person	urjahlahn, oh jah lan, er jah lan	rojava	yes	Öcalan	Öcalan	Öcalan	Öcalan	Öcalan	Оджалан

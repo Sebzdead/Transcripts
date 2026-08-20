@@ -230,6 +230,38 @@ Words → sentences at ASR sentence-final punctuation, subject to:
 
 Assert strict ordering and non-overlap (I3). Do not trust the ASR.
 
+### S2b — correct
+
+Melia 1 refuses `additional_vocab` (HTTP 400, re-verified against the live API on
+2026-08-18), so the glossary's `sounds_like` never reaches ASR and proper nouns
+come back mangled. The first cut proved this the expensive way: **eleven of the
+34 garbled passages were terms already in the glossary, verified, with correct
+phonetics** — Irving Fisher, Bishop Berkeley, Jeans, Eddington, Meyerhold, Isaak
+Babel, Alan Woods, Trotsky, Kautsky, Djilas, Engels. Every ASR job logged
+`vocab=0`.
+
+So the repair happens after ASR instead, from `corrections.tsv`. Like layout it
+is pure, offline and free: `corrected_text` is recomputed from `asr_text` every
+run, so a rule can be withdrawn as easily as added and the archive re-corrected
+in seconds with no API spend.
+
+Two rules about the rules:
+
+1. **Every entry must be attested** in a transcript, never guessed. 39 rules,
+   all traceable to `GARBLES.md`.
+2. **`scope`** confines a rule to one talk when the wrong form is a real word
+   elsewhere. `Leibniz` is Liebknecht in *social-democracy* and the actual
+   Leibniz in *enlightenment*; `Lennon` is Lenin in *multipolarity* and could be
+   John Lennon in *art*.
+
+Matching is case-insensitive, on word boundaries, in a **single combined pass**
+sorted longest-pattern-first — so no rule can fire on text another rule just
+produced, and the result does not depend on the order of the file.
+
+`sounds_like` in the glossary and rules here answer different questions and must
+not be confused: the first tries to stop a mangling on the way *in* (and cannot,
+under Melia), the second repairs one that already happened.
+
 ### S3 — export transcript
 
 Two files. The main transcript, one sentence per line, stable prefix:
@@ -356,7 +388,9 @@ From the spec's model:
 - **`words`** — add `language TEXT` (from the bilingual pack).
 - **`sentences`** — add `lang TEXT NOT NULL`; `flag` narrows to
   `NULL|low_conf|non_speech` (`es_bleed` is gone — Spanish is now a `lang`, not a
-  flag).
+  flag). **Schema v2 adds `corrected_text TEXT`** — the machine-correction layer
+  written by S2b. Three text columns in precedence order **edited > corrected >
+  asr**, resolved in exactly one place, `db.effective_text`.
 - **`asr_jobs`, `translations`, `translation_cache`, `glossary`,
   `glossary_renderings`, `cue_runs`, `violations`** — unchanged.
 
@@ -379,6 +413,7 @@ Schema version in `PRAGMA user_version`. WAL mode.
 | I9 | Every configured target resolves to a profile whose `code` equals the requested code | — |
 | I10 | `raw/asr/*.json` is write-once | — |
 | **I11** | **Transcript import rejects a duplicate id, an unknown id, or any unparseable non-blank line below the body. A missing id is a deletion, not an error.** | **new — this is what makes the round trip safe** |
+| **I12** | **S2b never writes `asr_text` and never overrides `edited_text`. `corrected_text` is recomputed from `asr_text` on every run, so withdrawing a rule reverts the sentence.** | **new — the property that makes corrections safe to add** |
 
 ---
 
