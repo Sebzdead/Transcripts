@@ -24,3 +24,5 @@ Recordings/
 # OS generated files
 .DS_Store
 ._*
+archive.db-wal
+archive.db-shm
